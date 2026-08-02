@@ -1,0 +1,140 @@
+@page "{Role}"
+@model Mystina.Pages.Resources.RoleReuipmentImages.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = Model.PageTitle;
+}
+
+@section styles
+{
+    <style>
+        @@media only screen and (max-width: 767px) {
+            td:first-child {
+                width: 25%;
+            }
+
+            td:not(:first-child) {
+                width: 37.5%;
+            }
+        }
+
+        @@media only screen and (min-width: 767px) {
+            td:first-child {
+                width: 10%;
+            }
+
+            td:not(:first-child) {
+                width: 45%;
+            }
+        }
+    </style>
+}
+
+    @section body_scripts
+{
+    <script type="text/javascript">
+        const showRoleImageModal = (sex, level) => {
+            $('[name="modalTitle"]').text('@(Model.PageTitle) LV. ' + level);
+            for (let i = 1; i <= 8; i++) {
+                $('img[name="roleImage' + i + '"]').attr('src', '/images/resources/role-equipment/@(Model.RoleImageDirName)/' + sex + '/' + level + '/' + i + '.jpg');
+            }
+            $('#roleImageModal').modal('show');
+        }
+    </script>
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="card-header">各角色裝備圖</h5>
+                <div class="card-body">
+                    <ul>
+                        <li>劍客　（武神　、<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="ba-wang">霸王</a>）</li>
+                        <li><a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="shu-shi">術士</a>　（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="sie-mo">血魔</a>　、<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="xian-shu-shi">仙術士</a>）</li>
+                        <li>藥師　（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="yi-xian">醫仙</a>　、蠱醫）</li>
+                        <li><a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="feng-shui-shi">風水師</a>（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="tian-shih">天師</a>　、尊者）</li>
+                        <li><a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="qiao-jiang">巧匠</a>　（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="ji-guan-jiang">機關匠</a>、<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="ya-sing-jhe">夜行者</a>）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr />
+    <p style="color: red; font-weight: bold;">※點擊圖片可查看更多</p>
+    <table class="table table-bordered mt-3">
+        <thead class="thead-light">
+            <tr class="text-center">
+                <th>等級</th>
+                <th>女</th>
+                <th>男</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = Model.MinLevel, level = 0; i <= Model.MaxLevel + 1; i += 5)
+            {
+                level = (i == 1) ? 1 : (i % 5 == 0) ? i : (i - (i % 5));
+                if (level == 5) continue;
+                <tr class="text-center">
+                    <td>LV. @(level)</td>
+                    <td>
+                        <a class="alert-anchor" href="#"
+                           onclick="showRoleImageModal('female', @(level));">
+                            <img class="img-thumbnail" src="~/images/resources/role-equipment/@(Model.RoleImageDirName)/female/@(level)/1.jpg" alt="LV.@(level)" />
+                        </a>
+                    </td>
+                    <td>
+                        <a class="alert-anchor" href="#"
+                           onclick="showRoleImageModal('male', @(level));">
+                            <img class="img-thumbnail" src="~/images/resources/role-equipment/@(Model.RoleImageDirName)/male/@(level)/1.jpg" alt="LV.@(level)" />
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="roleImageModal" tabindex="-1" role="dialog" aria-labelledby="imageModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title" name="modalTitle"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage1" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage2" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage3" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage4" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage5" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage6" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage7" />
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-3 my-3 text-center">
+                        <img class="img-thumbnail" name="roleImage8" />
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

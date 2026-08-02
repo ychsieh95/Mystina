@@ -1,0 +1,211 @@
+@page
+@model Mystina.Pages.Heros.StoneModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "英雄符石";
+}
+
+@section body_scripts {
+    <script type="text/javascript">
+        const copyCard = (src, dst) => {
+            let attrs = ['STR', 'INT', 'VIT', 'DEX', 'LUK', 'DEX', 'LUX', 'ATK', 'DEF', 'HIT', 'AGI', 'HPX', 'SPX'];
+            if (dst.length > 0) {
+                for (let i = 0; i < dst.length; i++) {
+                    $('#Heros_' + dst[i] + '__Quality').val($('#Heros_' + src + '__Quality option:selected').val());
+                    for (let j = 0; j < attrs.length; j++)
+                        $('#Heros_' + dst[i] + '__' + attrs[j]).val($('#Heros_' + src + '__' + attrs[j]).val());
+                }
+            }
+        }
+    </script>
+}
+
+<div class="container">
+    <div asp-validation-summary="All" class="my-3"></div>
+    <form method="post">
+        <div class="card mt-3">
+            <h5 class="mb-0">
+                <a class="btn btn-link" data-toggle="collapse" data-target="#attr-collapse">
+                    快速操作
+                </a>
+            </h5>
+            <div class="collapse show" id="attr-collapse">
+                <div class="card-body">
+                    <button type="button" class="btn btn-outline-success" onclick="copyCard(0, [1, 2, 3, 4]);">複製英雄１數值至全英雄數值</button>
+                    <br />
+                    <button type="button" class="btn btn-outline-primary" onclick="copyCard(0, [1]);">複製英雄１數值至英雄２數值</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="copyCard(1, [2]);">複製英雄２數值至英雄３數值</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="copyCard(2, [3]);">複製英雄３數值至英雄４數值</button>
+                    <button type="button" class="btn btn-outline-primary" onclick="copyCard(3, [4]);">複製英雄４數值至英雄５數值</button>
+                    <br />
+                    <button type="submit" class="btn btn-outline-info">計算</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @for (int i = 0; i < 5; i++)
+            {
+                <div class="col-12">
+                    <div class="card border-primary mt-3">
+                        <h5 class="mb-0 text-white bg-primary">
+                            <a class="btn btn-link" data-toggle="collapse" data-target="#hero@(i + 1)-collapse">
+                                ＃英雄 @(i + 1) 數值
+                            </a>
+                        </h5>
+                        <div class="collapse" id="hero@(i + 1)-collapse">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-horizontal">
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">數值</label>
+                                                <select asp-for="Heros[i].Quality" asp-items="@Model.QualitysList[i]" class="form-control form-control"></select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">力量</label>
+                                                <input asp-for="Heros[i].STR" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">智慧</label>
+                                                <input asp-for="Heros[i].INT" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">體質</label>
+                                                <input asp-for="Heros[i].VIT" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">敏捷</label>
+                                                <input asp-for="Heros[i].DEX" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">運氣</label>
+                                                <input asp-for="Heros[i].LUK" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-6">
+                                        <div class="form-horizontal">
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">攻擊力</label>
+                                                <input asp-for="Heros[i].ATK" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">防禦力</label>
+                                                <input asp-for="Heros[i].DEF" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">命中值</label>
+                                                <input asp-for="Heros[i].HIT" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">閃避值</label>
+                                                <input asp-for="Heros[i].AGI" type="number" class="form-control form-control" min="0" max="3000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">HP</label>
+                                                <input asp-for="Heros[i].HPX" type="number" class="form-control form-control" min="0" max="30000" />
+                                            </div>
+                                            <div class="form-group">
+                                                <label class="bmd-label-floating">SP</label>
+                                                <input asp-for="Heros[i].SPX" type="number" class="form-control form-control" min="0" max="30000" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 text-right">
+                                        <hr />
+                                        <button type="submit" class="btn btn-outline-info">計算</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-info mt-3">
+                    <h5 class="mb-0 text-white bg-info">
+                        <a class="btn btn-link" data-toggle="collapse" data-target="#result-collapse">
+                            ＃符石數值
+                        </a>
+                    </h5>
+                    <div class="collapse show" id="result-collapse">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-12 col-sm-6">
+                                    <table class="table">
+                                        <thead>
+                                            <tr class="table-info text-center">
+                                                <th>屬性</th>
+                                                <th>數值</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="text-center">
+                                                <td>力量</td>
+                                                <td>@Model.Hero.STR</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>智慧</td>
+                                                <td>@Model.Hero.INT</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>體質</td>
+                                                <td>@Model.Hero.VIT</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>敏捷</td>
+                                                <td>@Model.Hero.DEX</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>運氣</td>
+                                                <td>@Model.Hero.LUK</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <table class="table">
+                                        <thead>
+                                            <tr class="table-info text-center">
+                                                <th>屬性</th>
+                                                <th>數值</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="text-center">
+                                                <td>攻擊力</td>
+                                                <td>@Model.Hero.ATK</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>防禦力</td>
+                                                <td>@Model.Hero.DEF</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>命中值</td>
+                                                <td>@Model.Hero.HIT</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>閃避值</td>
+                                                <td>@Model.Hero.AGI</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>HPX</td>
+                                                <td>@Model.Hero.HPX</td>
+                                            </tr>
+                                            <tr class="text-center">
+                                                <td>SPX</td>
+                                                <td>@Model.Hero.SPX</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,231 @@
+@page
+@model Mystina.Pages.Heros.SkillCardsModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "技能卡列表";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="~/lib/table-col-width/css/table-col-width.min.css" type="text/css" />
+}
+
+    @section body_scripts
+{
+    <script type="text/javascript">
+        const showSkillCardModal = (skillCardName, skillCardLevel, skillCardOccupation, skillCardAttribute, skillCardMainCoefficient, skillCardSecondCoefficient, skillCardNormalSpx, skillCardNormalDamage, skillCardNormalCd, skillCardSpecialSpx, skillCardSpecialDamage, skillCardSpecialCd, skillCardRemark) => {
+            $('[name="skillCardName"]').text(skillCardName);
+            $('img[name="skillCardImage"]').attr('src', '/images/skill-cards/' + skillCardName + '.jpg');
+            $('[name="skillCardLevelSpan"]').text(skillCardLevel);
+            $('[name="skillCardOccupationSpan"]').text(skillCardOccupation);
+            $('[name="skillCardAttributeSpan"]').text(skillCardAttribute);
+            $('[name="skillCardMainCoefficientSpan"]').text(skillCardMainCoefficient);
+            $('[name="skillCardSecondCoefficientSpan"]').text(skillCardSecondCoefficient);
+            $('[name="skillCardNormalSpxSpan"]').text(skillCardNormalSpx);
+            $('[name="skillCardNormalDamageSpan"]').text(skillCardNormalDamage);
+            $('[name="skillCardNormalCdSpan"]').text(skillCardNormalCd);
+            $('[name="skillCardSpecialSpxSpan"]').text(skillCardSpecialSpx);
+            $('[name="skillCardSpecialDamageSpan"]').text(skillCardSpecialDamage);
+            $('[name="skillCardSpecialCdSpan"]').text(skillCardSpecialCd);
+            $('[name="skillCardRemarkSpan"]').text(skillCardRemark);
+            $('#skillCardModal').modal('show');
+        }
+    </script>
+}
+
+<div class="container">
+    <div asp-validation-summary="All" class="my-3"></div>
+    <div class="card my-3">
+        <h5 class="mb-0">
+            <button class="btn btn-link" data-toggle="collapse" data-target="#search-collapse">
+                條件搜尋
+            </button>
+        </h5>
+        <div id="search-collapse" class="collapse">
+            <div class="card-body">
+                <div class="form-horizontal">
+                    <form method="get">
+                        <div class="form-group">
+                            <label for="Name" class="bmd-label-floating">名稱</label>
+                            <input asp-for="Name" type="text" class="form-control" />
+                        </div>
+                        <div>
+                            <label class="bmd-label-static">等級</label>
+                            <div>
+                                @foreach (int level in Model.CardLevels)
+                                {
+                                    <label class="checkbox-inline">
+                                        <input type="checkbox" name="Levels" value="@level" @(Model.Levels.Contains(level) ? "checked" : "") /> LV.@level
+                                    </label>
+                                }
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Occupation">拜官</label>
+                            <select asp-for="Occupation" asp-items="@Model.Occupations" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Attribute">屬性</label>
+                            <select asp-for="Attribute" asp-items="@Model.Attributes" class="form-control"></select>
+                        </div>
+                        <div class="text-right">
+                            <input type="submit" class="btn btn-primary" value="搜尋" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="d-none d-sm-block">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr class="table-info text-center">
+                    <th>名稱</th>
+                    <th>等級</th>
+                    <th>拜官</th>
+                    <th>屬性</th>
+                    <th>主係數</th>
+                    <th>次係數</th>
+                    <th>普卡 SP</th>
+                    <th>普卡傷害</th>
+                    <!--
+                    <th>普卡 CD</th>
+                    -->
+                    <th>閃卡 SP</th>
+                    <th>閃卡傷害</th>
+                    <!--
+                    <th>閃卡 CD</th>
+                    -->
+                    <th>備註</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var skillCard in Model.SkillCards)
+                {
+                    <tr class="text-center">
+                        <td>
+                            <a class="alert-anchor" href="#"
+                               onclick="showSkillCardModal(
+                                '@(skillCard.Name)',
+                                '@(skillCard.Level)',
+                                '@(Enum.GetName(typeof(Mystina.Models.OccupationType), skillCard.Occupation))',
+                                '@(Enum.GetName(typeof(Mystina.Models.AttributeType), skillCard.Attribute))',
+                                '@(Enum.GetName(typeof(Mystina.Models.AdditionalType), skillCard.MainCoefficient))',
+                                '@(Enum.GetName(typeof(Mystina.Models.AdditionalType), skillCard.SecondCoefficient))',
+                                '@(skillCard.NormalSpx <= 0 ? "" : skillCard.NormalSpx.ToString())',
+                                '@(skillCard.NormalDamage)',
+                                '@(skillCard.NormalCd <= 0 ? "" : skillCard.NormalSpx.ToString())',
+                                '@(skillCard.SpecialSpx <= 0 ? "" : skillCard.SpecialSpx.ToString())',
+                                '@(skillCard.SpeciallDamage)',
+                                '@(skillCard.SpecialCd <= 0 ? "" : skillCard.SpecialSpx.ToString())',
+                                '@(skillCard.Remark)');">@skillCard.Name</a>
+                        </td>
+                        <td>@skillCard.Level</td>
+                        <td>@Enum.GetName(typeof(Mystina.Models.OccupationType), skillCard.Occupation)</td>
+                        <td>@Enum.GetName(typeof(Mystina.Models.AttributeType), skillCard.Attribute)</td>
+                        <td>@Enum.GetName(typeof(Mystina.Models.AdditionalType), skillCard.MainCoefficient)</td>
+                        <td>@Enum.GetName(typeof(Mystina.Models.AdditionalType), skillCard.SecondCoefficient)</td>
+                        <td>@(skillCard.NormalSpx <= 0 ? "" : skillCard.NormalSpx.ToString())</td>
+                        <td class="text-left">@skillCard.NormalDamage</td>
+                        <!--
+                        <td>@(skillCard.NormalCd <= 0 ? "" : skillCard.NormalCd.ToString())</td>
+                        -->
+                        <td>@(skillCard.SpecialSpx <= 0 ? "" : skillCard.SpecialSpx.ToString())</td>
+                        <td class="text-left">@skillCard.SpeciallDamage</td>
+                        <!--
+                        <td>@(skillCard.SpecialCd <= 0 ? "" : skillCard.SpecialCd.ToString())</td>
+                        -->
+                        <td class="text-left">@skillCard.Remark</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="d-sm-none">
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr class="table-info text-center">
+                    <th>名稱</th>
+                    <th>等級</th>
+                    <th>拜官</th>
+                    <th>屬性</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var skillCard in Model.SkillCards)
+                {
+                    <tr class="text-center">
+                        <td>
+                            <a class="alert-anchor" href="#"
+                               onclick="showSkillCardModal(
+                                '@(skillCard.Name)',
+                                '@(skillCard.Level)',
+                                '@(Enum.GetName(typeof(Mystina.Models.OccupationType), skillCard.Occupation))',
+                                '@(Enum.GetName(typeof(Mystina.Models.AttributeType), skillCard.Attribute))',
+                                '@(Enum.GetName(typeof(Mystina.Models.AdditionalType), skillCard.MainCoefficient))',
+                                '@(Enum.GetName(typeof(Mystina.Models.AdditionalType), skillCard.SecondCoefficient))',
+                                '@(skillCard.NormalSpx <= 0 ? "" : skillCard.NormalSpx.ToString())',
+                                '@(skillCard.NormalDamage)',
+                                '@(skillCard.NormalCd <= 0 ? "" : skillCard.NormalSpx.ToString())',
+                                '@(skillCard.SpecialSpx <= 0 ? "" : skillCard.SpecialSpx.ToString())',
+                                '@(skillCard.SpeciallDamage)',
+                                '@(skillCard.SpecialCd <= 0 ? "" : skillCard.SpecialSpx.ToString())',
+                                '@(skillCard.Remark)');">@skillCard.Name</a>
+                        </td>
+                        <td>@skillCard.Level</td>
+                        <td>@Enum.GetName(typeof(Mystina.Models.OccupationType), skillCard.Occupation)</td>
+                        <td>@Enum.GetName(typeof(Mystina.Models.AttributeType), skillCard.Attribute)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="skillCardModal" tabindex="-1" role="dialog" aria-labelledby="imageModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title" name="skillCardName"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12 col-sm-6 text-center">
+                        <img class="img-thumbnail" name="skillCardImage" />
+                    </div>
+                    <div class="col-12 d-sm-none">
+                        <hr />
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <ul>
+                            <li>技能等級：<span name="skillCardLevelSpan"></span></li>
+                            <li>技能拜官：<span name="skillCardOccupationSpan"></span></li>
+                            <li>技能屬性：<span name="skillCardAttributeSpan"></span></li>
+                            <li>主　係數：<span name="skillCardMainCoefficientSpan"></span></li>
+                            <li>次　係數：<span name="skillCardSecondCoefficientSpan"></span></li>
+                            <li>普卡ＳＰ：<span name="skillCardNormalSpxSpan"></span></li>
+                            <li>普卡傷害：<span name="skillCardNormalDamageSpan"></span></li>
+                            <!--
+                            <li>普卡ＣＤ：<span name="skillCardNormalCdSpan"></span></li>
+                            -->
+                            <li>閃卡ＳＰ：<span name="skillCardSpecialSpxSpan"></span></li>
+                            <li>閃卡傷害：<span name="skillCardSpecialDamageSpan"></span></li>
+                            <!--
+                            <li>閃卡ＣＤ：<span name="skillCardSpecialCdSpan"></span></li>
+                            -->
+                            <li>技能備註：<span name="skillCardRemarkSpan"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

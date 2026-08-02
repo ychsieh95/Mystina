@@ -1,0 +1,66 @@
+@page "{Guid}"
+@model Mystina.Pages.MessageBoard.DetailsModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "留言串";
+}
+
+@section body_scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if (screen.width < 567)
+                $('.h-captcha').attr('data-size', 'compact');
+            else
+                $('.h-captcha').attr('data-size', 'normal');
+        });
+    </script>
+    <script src="https://hcaptcha.com/1/api.js" async defer></script>
+}
+
+<div class="container">
+    <div asp-validation-summary="All" class="my-3"></div>
+    <div class="card border-primary">
+        <form method="post">
+            <h5 class="card-header border-success">@Model.Message.Topic</h5>
+            <div class="card-body">
+                <p class="card-text" style="white-space: pre-wrap;">@Model.Message.Content</p>
+                <p class="card-text"><small class="text-muted">@Model.Message.Username | @Model.Message.DateTime.ToString("yyyy-MM-dd HH:mm:ss")</small></p>
+                @if (Model.Message.Replys.Count > 0)
+                {
+                    foreach (var reply in Model.Message.Replys)
+                    {
+                        <hr />
+                        <p class="card-text" style="white-space: pre-wrap;">@reply.Content</p>
+                        if (@reply.Username == "ssas1115577")
+                        {
+                            <p class="card-text"><small class="text-muted"><strong>Holey (Administrator)</strong> | @reply.DateTime.ToString("yyyy-MM-dd HH:mm:ss")</small></p>
+                        }
+                        else
+                        {
+                            <p class="card-text"><small class="text-muted">@reply.Username | @reply.DateTime.ToString("yyyy-MM-dd HH:mm:ss")</small></p>
+                        }
+                    }
+                }
+                <hr />
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <label class="bmd-label-floating" for="Username">使用者名稱</label>
+                        <input asp-for="Username" type="text" class="form-control" maxlength="20" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="bmd-label-floating" for="Content">留言內容</label>
+                        <textarea asp-for="Content" class="form-control" rows="5" maxlength="1000" require></textarea>
+                    </div>
+                    <div class="form-group">
+                        <div class="h-captcha" data-sitekey="@ViewData["SiteKey"]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-right mr-3">
+                <input asp-for="ReplyGuid"type="hidden" value="@Model.Guid" require />
+                <a class="btn btn-warning alert-anchor" href="#" onclick="clearMessage();">清除</a>
+                <input type="submit" class="btn btn-primary" value="留言" />
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,753 @@
+@page
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "轉生任務";
+}
+
+@section styles {
+    <link rel="stylesheet" href="~/lib/table-col-width/css/table-col-width.min.css" type="text/css" />
+}
+
+    @section body_scripts {
+    <script type="text/javascript">
+        const showMapModal = () => {
+            $('#mapModal').modal('show');
+        }
+
+        const showStar2ShopModal = () => {
+            $('#star2ShopModal').modal('show');
+        }
+    </script>
+}
+
+<div class="container">
+    <div class="row my-3">
+        <div class="col-12">
+            <div class="card">
+                <h5 class="card-header">任務條件</h5>
+                <div class="card-body">
+                    玩家角色等級達到 100 級。
+                </div>
+            </div>
+        </div>
+        <div class="col-12 mt-3"></div>
+        <div class="col-12">
+            <div class="card">
+                <h5 class="card-header">前置準備</h5>
+                <div class="card-body">
+                    <div class="d-none d-md-block">
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th>條件需求</th>
+                                    <th>第一次轉生</th>
+                                    <th>第二次轉生</th>
+                                    <th>第三次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>等級</td>
+                                    <td>LV.100</td>
+                                    <td>LV.200</td>
+                                    <td>LV.300</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>金錢</td>
+                                    <td>1,000 萬</td>
+                                    <td>2,000 萬</td>
+                                    <td>3,000 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>名聲</td>
+                                    <td>1 萬</td>
+                                    <td>2 萬</td>
+                                    <td>3 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>工作特產</td>
+                                    <td>六種工作特產各 500 個</td>
+                                    <td>
+                                        六種工作特產各 1,000 個
+                                        <br />
+                                        轉生靈魂碎片 1,000 個
+                                    </td>
+                                    <td>
+                                        六種工作特產各 1,500 個
+                                        <br />
+                                        轉生靈魂碎片 1,500 個
+                                    </td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>100 級產物</td>
+                                    <td>六種 100 級產物各 500 個</td>
+                                    <td>
+                                        六種 100 級產物各 1,000 個
+                                        <br />
+                                        轉生心靈碎片 1,000 個
+                                    </td>
+                                    <td>
+                                        六種 100 級產物各 1,500 個
+                                        <br />
+                                        轉生心靈碎片 1,500 個
+                                    </td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>武力</td>
+                                    <td>打贏 LV.90 真‧武鬥修羅</td>
+                                    <td>打贏 LV.95 真‧武鬥修羅</td>
+                                    <td>打贏 LV.100 真‧武鬥修羅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-sm-block d-md-none">
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="2">第一次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>等級</td>
+                                    <td>LV.100</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>金錢</td>
+                                    <td>1,000 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>名聲</td>
+                                    <td>1 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>工作特產</td>
+                                    <td>六種工作特產各 500 個</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>100 級產物</td>
+                                    <td>六種 100 級產物各 500 個</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>武力</td>
+                                    <td>打贏 LV.90 真‧武鬥修羅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="2">第二次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>等級</td>
+                                    <td>LV.200</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>金錢</td>
+                                    <td>2,000 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>名聲</td>
+                                    <td>2 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>工作特產</td>
+                                    <td>
+                                        六種工作特產各 1,000 個
+                                        <br />
+                                        轉生靈魂碎片 1,000 個
+                                    </td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>100 級產物</td>
+                                    <td>
+                                        六種 100 級產物各 1,000 個
+                                        <br />
+                                        轉生心靈碎片 1,000 個
+                                    </td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>武力</td>
+                                    <td>打贏 LV.95 真‧武鬥修羅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="2">第三次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>等級</td>
+                                    <td>LV.300</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>金錢</td>
+                                    <td>3,000 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>名聲</td>
+                                    <td>3 萬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>工作特產</td>
+                                    <td>
+                                        六種工作特產各 1,500 個
+                                        <br />
+                                        轉生靈魂碎片 1,500 個
+                                    </td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>100 級產物</td>
+                                    <td>
+                                        六種 100 級產物各 1,500 個
+                                        <br />
+                                        轉生心靈碎片 1,500 個
+                                    </td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>武力</td>
+                                    <td>打贏 LV.1000 真‧武鬥修羅</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul>
+                        <li style="color: red;">轉生靈魂碎片可於琉球仙島打怪後有機會獲得。</li>
+                        <li style="color: red;">轉生心靈碎片可於玄冥煉獄打怪後有機會獲得。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 mt-3"></div>
+        <div class="col-12">
+            <div class="card">
+                <h5 class="card-header">任務流程</h5>
+                <div class="card-body">
+                    <h6>「蓮華仙子」</h6>
+                    <ol>
+                        <li>當玩家達成轉生需求後，到遺跡之泉找到蓮華仙子（32，71）對話，說明想要轉生的意願。</li>
+                        <li>蓮華仙子會向你說明轉生的條件，並要求玩家找到五位「可憐的乞丐」，幫助他們以證明你的善良。</li>
+                    </ol>
+                    <hr />
+                    <h6>「可憐的乞丐」</h6>
+                    <ol>
+                        <li>
+                            到京城、郡業、川都、昌碇、梁山等五大城，分別找到五位「可憐的乞丐」，施捨他們一點錢：
+                            <ul>
+                                <li>京城座標 (x16, y175)：京城花園左下角。</li>
+                                <li>川都座標 (x87, y206)：在錢莊後方的房子裡。</li>
+                                <li>郡業座標 (x17, y257)：往藥廬方向去的城門那。</li>
+                                <li>昌碇座標 (x75, y177)：在防具舖後方。</li>
+                                <li>梁山座標 (x23, y203)：往賭場的方向進去。</li>
+                            </ul>
+                        </li>
+                        <li>施捨完成後，再回去找蓮華仙子對話。</li>
+                    </ol>
+                    <hr />
+                    <h6>「年高德劭的老爺爺」</h6>
+                    <ol>
+                        <li>蓮華仙子會要你到回春谷中找「年高德劭的老爺爺」，獲得他的肯定以證明你的內涵與修養。</li>
+                        <li>
+                            年高德劭的老爺爺 (x30, y32) 會探索你的內涵與修養，但是被探索的人會失去一定的名聲，他會要玩家好好考慮清楚。
+                            <ul>
+                                <li>回春谷走法：右、右、下、上。</li>
+                            </ul>
+                        </li>
+                        <li>探索完成後，再回去找蓮華仙子對話。</li>
+                    </ol>
+                    <hr />
+                    <h6>「旺旺仙輩」</h6>
+                    <ol>
+                        <li>蓮華仙子要你到杏花谷中，找一位運氣很旺的仙界老前輩，請他幫忙增加自己的運氣。</li>
+                        <li>
+                            到杏花谷找到旺旺仙輩 (x57, y117) 對話，他說需要一些工作特產來做為施法的材料。
+                            <ul>
+                                <li>上述工作特產不限種類，只要蒐集到需求數目即可。</li>
+                                <li>特產可分批提供，系統會自動記錄你還欠多少材料。</li>
+                            </ul>
+                        </li>
+                        <li>蒐集完成後交給旺旺仙輩，再回去找蓮華仙子對話。</li>
+                    </ol>
+                    <hr />
+                    <h6>「毅力達人」</h6>
+                    <ol>
+                        <li>這一次蓮華仙子要你到飛鶴山上找毅力達人，讓他來磨練你的毅力及耐力。</li>
+                        <li>
+                            到飛鶴山上找到毅力達人 (x63, y168) 對話，他要你幫他找來六種 100 級的工作產物。
+                            <ul>
+                                <li>上述工作產物不限種類，只要蒐集到需求數目即可。</li>
+                                <li>特產可分批提供，系統會自動記錄你還欠多少材料。</li>
+                            </ul>
+                        </li>
+                        <li>蒐集完成後交給毅力達人，再回去找蓮華仙子對話。</li>
+                    </ol>
+                    <hr />
+                    <h6>「修羅之心」</h6>
+                    <ol>
+                        <li>蓮華仙子要你到修羅洞的最深處，找到「真‧武鬥修羅」並打敗他，取得「修羅之心」後再回去找蓮華仙子。</li>
+                        <li>在<a class="alert-anchor" href="#" onclick="showMapModal();">修羅洞：深淵</a>找到真‧武鬥修羅 (x20, y44)，他會告訴你他不隨便和人交手的，想要和他打要先拿一組修羅魂和一組水晶（任意一種工作特產的水晶）來給他。</li>
+                        <li>玩家蒐集好道具後，只要將修羅魂和水晶放入介面後，便會進入戰鬥畫面。</li>
+                        <li>打敗了真‧武鬥修羅後，玩家便可獲得「修羅之心」，接著只要再回去找蓮華仙子對話，就能成功轉生囉！</li>
+                    </ol>
+                    <hr />
+                    <h6>「轉生完成」</h6>
+                    <ul>
+                        <li>轉生後可獲得一張新手英雄卡，並且會回到青葉村重新開始。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 mt-3"></div>
+        <div class="col-12">
+            <div class="card">
+                <h5 class="card-header" id="crane">轉生的改變</h5>
+                <div class="card-body">
+                    <div class="d-sm-block d-md-none">
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="2">第一次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>額外技能點</td>
+                                    <td>10</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>分配屬性點</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>英雄卡素質</td>
+                                    <td>950</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td class="text-left" colspan="2">
+                                        <ul>
+                                            <li>
+                                                可領取「新死神竹馬」：
+                                                <br />
+                                                等級不限、移動速度+1、閃避值+20、掉寶率+10%。
+                                            </li>
+                                            <li>
+                                                可領取「轉生專用快活香 x15」：
+                                                <br />
+                                                使用後一小時內戰鬥經驗值增加，該效果不會因死亡而消失，同時可與快活香及強效快活香效果重疊，據說商人們會以高價回收，十分值錢。
+                                            </li>
+                                            <li>
+                                                可領取「一星經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 5% 經驗值加成。
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="2">第二次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>額外技能點</td>
+                                    <td>20</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>分配屬性點</td>
+                                    <td>7</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>英雄卡素質</td>
+                                    <td>1000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td class="text-left" colspan="2">
+                                        <ul>
+                                            <li>
+                                                可開啟「<a class="alert-anchor" href="#" onclick="showStar2ShopModal();">二星商店</a>」：
+                                                <br />
+                                                購買增加能力的蛇膽酒、限定怪物變身劑。
+                                            </li>
+                                            <li>
+                                                可領取「轉生專用快活香 x30」：
+                                                <br />
+                                                使用後一小時內戰鬥經驗值增加，該效果不會因死亡而消失，同時可與快活香及強效快活香效果重疊，據說商人們會以高價回收，十分值錢。
+                                            </li>
+                                            <li>
+                                                可領取「二星經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 15% 經驗值加成。
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="2">第三次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>額外技能點</td>
+                                    <td>30</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>分配屬性點</td>
+                                    <td>9</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>英雄卡素質</td>
+                                    <td>1050</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td class="text-left" colspan="2">
+                                        <ul>
+                                            <li>
+                                                可領取「角色修為丹（綁定）x10」：
+                                                <br />
+                                                使用後角色可直接獲得 10 萬經驗。
+                                            </li>
+                                            <li>
+                                                可領取「轉生專用快活香 x45」：
+                                                <br />
+                                                使用後一小時內戰鬥經驗值增加，該效果不會因死亡而消失，同時可與快活香及強效快活香效果重疊，據說商人們會以高價回收，十分值錢。
+                                            </li>
+                                            <li>
+                                                可領取「三星經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 30% 經驗值加成。
+                                            </li>
+                                            <li>
+                                                可領取「英雄經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 30% 英雄經驗值加成。
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-none d-md-block">
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th class="td-col-1"></th>
+                                    <th class="td-col-3">第一次轉生</th>
+                                    <th class="td-col-3">第二次轉生</th>
+                                    <th class="td-col-3">第三次轉生</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>額外技能點</td>
+                                    <td>10</td>
+                                    <td>20</td>
+                                    <td>30</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>分配屬性點</td>
+                                    <td>5</td>
+                                    <td>7</td>
+                                    <td>9</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>英雄卡素質</td>
+                                    <td>950</td>
+                                    <td>1000</td>
+                                    <td>1050</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>額外獎勵</td>
+                                    <td class="text-left">
+                                        <ul>
+                                            <li>
+                                                可領取「新死神竹馬」：
+                                                <br />
+                                                等級不限、移動速度+1、閃避值+20、掉寶率+10%。
+                                            </li>
+                                            <li>
+                                                可領取「轉生專用快活香 x15」：
+                                                <br />
+                                                使用後一小時內戰鬥經驗值增加，該效果不會因死亡而消失，同時可與快活香及強效快活香效果重疊，據說商人們會以高價回收，十分值錢。
+                                            </li>
+                                            <li>
+                                                可領取「一星經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 5% 經驗值加成。
+                                            </li>
+                                        </ul>
+                                    </td>
+                                    <td class="text-left">
+                                        <ul>
+                                            <li>
+                                                可開啟「二星商店」：
+                                                <br />
+                                                購買增加能力的蛇膽酒、限定怪物變身劑。
+                                            </li>
+                                            <li>
+                                                可領取「轉生專用快活香 x30」：
+                                                <br />
+                                                使用後一小時內戰鬥經驗值增加，該效果不會因死亡而消失，同時可與快活香及強效快活香效果重疊，據說商人們會以高價回收，十分值錢。
+                                            </li>
+                                            <li>
+                                                可領取「二星經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 15% 經驗值加成。
+                                            </li>
+                                        </ul>
+                                    </td>
+                                    <td class="text-left">
+                                        <ul>
+                                            <li>
+                                                可領取「角色修為丹（綁定） x10」：
+                                                <br />
+                                                使用後角色可直接獲得 10 萬經驗。
+                                            </li>
+                                            <li>
+                                                可領取「轉生專用快活香 x45」：
+                                                <br />
+                                                使用後一小時內戰鬥經驗值增加，該效果不會因死亡而消失，同時可與快活香及強效快活香效果重疊，據說商人們會以高價回收，十分值錢。
+                                            </li>
+                                            <li>
+                                                可領取「三星經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 30% 經驗值加成。
+                                            </li>
+                                            <li>
+                                                可領取「英雄經驗符」：
+                                                <br />
+                                                使用後可獲得 60 分鐘的 30% 英雄經驗值加成。
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table">
+                            <thead class="table-secondary">
+                                <tr class="text-center">
+                                    <th colspan="3">二星商店售賣內容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>售賣物品</td>
+                                    <td>物品說明</td>
+                                    <td>販售價格</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>威力蛇膽酒（綁定）x1</td>
+                                    <td>戰鬥時使用，力量增加 100。</td>
+                                    <td>2,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>迅敏蛇膽酒（綁定）x1</td>
+                                    <td>戰鬥時使用，敏捷增加 100。</td>
+                                    <td>2,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>強體蛇膽酒（綁定）x1</td>
+                                    <td>戰鬥時使用，體質增加 100。</td>
+                                    <td>2,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>上智蛇膽酒（綁定）x1</td>
+                                    <td>戰鬥時使用，智慧增加 100。</td>
+                                    <td>2,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>神運蛇膽酒（綁定）x1</td>
+                                    <td>戰鬥時使用，運氣增加 100。</td>
+                                    <td>2,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>開明變身劑（綁定）x1</td>
+                                    <td>使用後變身為開明的模樣。</td>
+                                    <td>20,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>蕈菇天使變身劑（綁定）x1</td>
+                                    <td>使用後變身為蕈菇天使的模樣。</td>
+                                    <td>10,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>蕈菇惡魔變身劑（綁定）x1</td>
+                                    <td>使用後變身為蕈菇惡魔的模樣。</td>
+                                    <td>10,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>蕈菇戰士變身劑（綁定）x1</td>
+                                    <td>使用後變身為蕈菇戰士的模樣。</td>
+                                    <td>10,000</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>蕈菇英雄變身劑（綁定）x1</td>
+                                    <td>使用後變身為蕈菇英雄的模樣。</td>
+                                    <td>10,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        轉生後的玩家，除了技能和屬性點都會回到原始狀態，但名聲、金錢、任務記錄都會保留，而且工作技能、英雄卡、裝備等也不會消失。此外，轉生後的角色在名字顯示的背版上也會有所改變，能讓玩家們能辨識出哪些是已轉生的角色唷。
+                    </p>
+                    <p style="color: red;">
+                        ※ 經驗符效果無法同時使用
+                        <br />
+                        ※ 道具無法放至銀行。
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 mt-3"></div>
+        <div class="col-12">
+            <div class="card">
+                <h5 class="card-header" id="crane">轉生後轉職任務</h5>
+                <div class="card-body">
+                    <p>
+                        轉生後的玩家若達到轉職條件，必須在遺跡之泉找到各學院的進階試煉者，才能進行一系列轉職任務。當玩家符合一切轉職條件，必須向學院進階試煉者挑戰，而不同轉生的次數，也會影響轉生試煉的難度唷。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mapModal" tabindex="-1" role="dialog" aria-labelledby="mapModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title">修羅洞地圖</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="text-center">
+                            <span>修羅洞入口</span>
+                            <img class="img-fluid" src="~/images/maps/xiu-luo-dong/1.jpg" />
+                        </div>
+                    </div>
+                    <div class="col-12"><hr /></div>
+                    <div class="col-12">
+                        <div class="text-center">
+                            <span>修羅洞：迷惘</span>
+                            <img class="img-fluid" src="~/images/maps/xiu-luo-dong/2.jpg" />
+                        </div>
+                    </div>
+                    <div class="col-12"><hr /></div>
+                    <div class="col-12">
+                        <div class="text-center">
+                            <span>修羅洞：狂亂</span>
+                            <img class="img-fluid" src="~/images/maps/xiu-luo-dong/3.jpg" />
+                        </div>
+                    </div>
+                    <div class="col-12"><hr /></div>
+                    <div class="col-12">
+                        <div class="text-center">
+                            <span>修羅洞：煉獄</span>
+                            <img class="img-fluid" src="~/images/maps/xiu-luo-dong/4.jpg" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="star2ShopModal" tabindex="-1" role="dialog" aria-labelledby="star2ShopModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title">二星商店售賣內容</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table">
+                    <tbody>
+                        <tr class="text-center">
+                            <td>物品</td>
+                            <td>說明</td>
+                            <td>價格</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>威力蛇膽酒（綁定）x1</td>
+                            <td>戰鬥時使用，力量增加 100。</td>
+                            <td>2,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>迅敏蛇膽酒（綁定）x1</td>
+                            <td>戰鬥時使用，敏捷增加 100。</td>
+                            <td>2,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>強體蛇膽酒（綁定）x1</td>
+                            <td>戰鬥時使用，體質增加 100。</td>
+                            <td>2,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>上智蛇膽酒（綁定）x1</td>
+                            <td>戰鬥時使用，智慧增加 100。</td>
+                            <td>2,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>神運蛇膽酒（綁定）x1</td>
+                            <td>戰鬥時使用，運氣增加 100。</td>
+                            <td>2,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>開明變身劑（綁定）x1</td>
+                            <td>使用後變身為開明的模樣。</td>
+                            <td>20,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>蕈菇天使變身劑（綁定）x1</td>
+                            <td>使用後變身為蕈菇天使的模樣。</td>
+                            <td>10,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>蕈菇惡魔變身劑（綁定）x1</td>
+                            <td>使用後變身為蕈菇惡魔的模樣。</td>
+                            <td>10,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>蕈菇戰士變身劑（綁定）x1</td>
+                            <td>使用後變身為蕈菇戰士的模樣。</td>
+                            <td>10,000</td>
+                        </tr>
+                        <tr class="text-center">
+                            <td>蕈菇英雄變身劑（綁定）x1</td>
+                            <td>使用後變身為蕈菇英雄的模樣。</td>
+                            <td>10,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

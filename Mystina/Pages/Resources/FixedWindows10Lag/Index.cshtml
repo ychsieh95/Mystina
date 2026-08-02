@@ -1,0 +1,26 @@
+@page
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "修正 Windows 10 LAG 問題";
+}
+
+<div class="container">
+    <div class="my-3">
+        <p style="color: red; font-weight: bold;">此方法僅支援 NVIDIA 顯示卡。</p>
+        <ul style="line-height: 30px;">
+            <li>下載 <a href="http://dege.freeweb.hu/dgVoodoo2/dgVoodoo2/">dgVoodoo2</a>（版本選擇 for regular usage）並解壓縮。</li>
+            <li>
+                執行 dgVoodooCpl.exe。
+                <br />
+                <img class="img-thumbnail" src="~/images/resources/fixed-windows-10-lag/step-1-modified.png" alt="step-1" />
+            </li>
+            <li>
+                選擇標籤 DirectX，並將 VRAM 改為 256 MB 或 512 MB、取消勾選 dgVooDoo WaterMark 接著按下 OK。
+                <br />
+                <img class="img-thumbnail" src="~/images/resources/fixed-windows-10-lag/step-2-modified.png" alt="step-2" />
+            </li>
+            <li>將檔案 dgVoodoo.conf 以及位於 MS 資料夾內的 D3DImm.dll 與 DDraw.dll 複製至天外資料夾。</li>
+            <li>完成。</li>
+        </ul>
+    </div>
+</div>

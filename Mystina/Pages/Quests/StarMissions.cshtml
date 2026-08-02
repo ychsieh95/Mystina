@@ -1,0 +1,85 @@
+@page "{StarType}"
+@model Mystina.Pages.Quests.StarMissionsModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "星曜任務";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="~/lib/table-col-width/css/table-col-width.min.css" type="text/css" />
+}
+
+    @section body_scripts
+    {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#nav-startype-@Model.StarType-tab').addClass('active');
+            $('#nav-startype-@Model.StarType-tab').attr('aria-selected', 'true');
+        });
+    </script>
+}
+
+<div class="container my-3">
+    <nav>
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <a asp-route-StarType="0" class="nav-item nav-link" id="nav-startype-0-tab">所有星耀任務</a>
+            <a asp-route-StarType="1" class="nav-item nav-link" id="nav-startype-1-tab">星曜任務一</a>
+            <a asp-route-StarType="2" class="nav-item nav-link" id="nav-startype-2-tab">星曜任務二</a>
+            <a asp-route-StarType="3" class="nav-item nav-link" id="nav-startype-3-tab">星曜任務三</a>
+            <a asp-route-StarType="4" class="nav-item nav-link" id="nav-startype-4-tab">星曜任務四</a>
+            <a asp-route-StarType="5" class="nav-item nav-link" id="nav-startype-5-tab">星曜任務五</a>
+            <a asp-route-StarType="6" class="nav-item nav-link" id="nav-startype-6-tab">星曜任務六</a>
+            <a asp-route-StarType="7" class="nav-item nav-link" id="nav-startype-7-tab">星曜任務七</a>
+            <a asp-route-StarType="8" class="nav-item nav-link" id="nav-startype-8-tab">星曜任務八</a>
+        </div>
+    </nav>
+    <div class="tab-content" id="nav-tabContent">
+        <div class="tab-pane fade show active" role="tabpanel">
+            <div class="row">
+                @foreach (var starMission in Model.StarMissions)
+                {
+                    if (!starMission.Equals(Model.StarMissions.First()))
+                    {
+                        <div class="col-12 mt-3"></div>
+                    }
+                    <div class="col-12">
+                        <div class="card">
+                            <h5 class="card-header bg-info text-white">@starMission.Name</h5>
+                            <div class="card-body">
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td class="td-col-1 text-right">任務地區</td>
+                                            <td class="td-col-9 text-left">@starMission.Location</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="td-col-1 text-right">任務起點</td>
+                                            <td class="td-col-9 text-left">@starMission.StartPoint</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="td-col-1 text-right">任務條件</td>
+                                            <td class="td-col-9 text-left">@starMission.Conditions</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="td-col-1 text-right">任務流程</td>
+                                            <td class="td-col-9 text-left">@(new HtmlString(starMission.Steps.Replace("\n", "<br />")))</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="td-col-1 text-right">任務獎勵</td>
+                                            <td class="td-col-9 text-left">@(new HtmlString(starMission.AwardsToString().Replace("\n", "<br />")))</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="td-col-1 text-right">備註</td>
+                                            <td class="td-col-9 text-left">@(new HtmlString(starMission.Remark.Replace("\n", "<br />")))</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

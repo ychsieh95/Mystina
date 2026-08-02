@@ -1,0 +1,40 @@
+@page
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "資源列表";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 col-sm-4">
+            <div class="card mt-3">
+                <h5 class="card-header">Windows 10 下修正遊戲 LAG 方式</h5>
+                <div class="card-body">
+                    <a asp-page="/Resources/FixedWindows10Lag/Index">目前僅支援 NVIDIA 顯示卡</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card mt-3">
+                <h5 class="card-header">藥物製作</h5>
+                <div class="card-body">
+                    <a asp-page="/Resources/Potions/Index">藥物製作列表</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card mt-3">
+                <h5 class="card-header">各角色裝備圖</h5>
+                <div class="card-body">
+                    <ul>
+                        <li>劍客　（武神　、<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="ba-wang">霸王</a>）</li>
+                        <li><a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="shu-shi">術士</a>　（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="sie-mo">血魔</a>　、<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="xian-shu-shi">仙術士</a>）</li>
+                        <li>藥師　（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="yi-xian">醫仙</a>　、蠱醫）</li>
+                        <li><a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="feng-shui-shi">風水師</a>（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="tian-shih">天師</a>　、尊者）</li>
+                        <li><a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="qiao-jiang">巧匠</a>　（<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="ji-guan-jiang">機關匠</a>、<a asp-page="/Resources/RoleReuipmentImages/Index" asp-route-Role="ya-sing-jhe">夜行者</a>）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,333 @@
+@page
+@model Mystina.Pages.Heros.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "英雄列表";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="~/lib/table-col-width/css/table-col-width.min.css" type="text/css" />
+}
+
+@section body_scripts
+{
+    <script type="text/javascript">
+        const showEquipmentCardModal = (equipmentCardName, heroName, equipmentCardLevel, equipmentCardValue, equipmentCardRate) => {
+            $('[name="equipmentCardName"]').text(equipmentCardName);
+            $('img[name="equipmentCardImage"]').attr('src', '/images/equipment-cards/' + equipmentCardName + '_' + heroName + '.jpg');
+            $('[name="heroNameSpan"]').text(heroName);
+            $('[name="equipmentCardLevelSpan"]').text(equipmentCardLevel);
+            $('[name="equipmentCardValueSpan"]').text(equipmentCardValue);
+            $('[name="equipmentCardRateSpan"]').text(equipmentCardRate);
+            $('#equipmentCardModal').modal('show');
+        }
+
+        const showIntrinsicSkillModal = (intrinsicSkillName, heroName, intrinsicSkillDetial) => {
+            $('[name="intrinsicSkillName"]').text(intrinsicSkillName);
+            $('[name="heroNameSpan"]').text(heroName);
+            $('[name="intrinsicSkillDetailSpan"]').text(intrinsicSkillDetial);
+            $('#intrinsicSkillModal').modal('show');
+        }
+    </script>
+}
+
+<div class="container">
+    <div asp-validation-summary="All" class="my-3"></div>
+    <div class="card my-3">
+        <h5 class="mb-0">
+            <button class="btn btn-link" data-toggle="collapse" data-target="#attr-collapse">
+                快速搜尋
+            </button>
+        </h5>
+        <div class="collapse" id="attr-collapse">
+            <div class="card-body">
+                <h5>拜官</h5>
+                <a asp-route-Occupation="">所有</a>
+                @foreach (var occupationType in Enum.GetValues(typeof(Mystina.Models.OccupationType)))
+                {
+                    if ((Mystina.Models.OccupationType)occupationType == Mystina.Models.OccupationType.全職)
+                    {
+                        continue;
+                    }
+                    <span>、</span>
+                    <a asp-route-Occupation="@((int)occupationType)">@(occupationType.ToString())</a>
+                }
+                <hr />
+                <h5>屬性</h5>
+                <a asp-route-Attribute="">所有</a>
+                @foreach (var attributeType in Enum.GetValues(typeof(Mystina.Models.AttributeType)))
+                {
+                    <span>、</span>
+                    <a asp-route-Attribute="@((int)attributeType)">@(attributeType.ToString())</a>
+                }
+                <hr />
+                <h5>個性</h5>
+                <a asp-route-Personality="">所有</a>
+                @foreach (var personalityType in Enum.GetValues(typeof(Mystina.Models.PersonalityType)))
+                {
+                    <span>、</span>
+                    <a asp-route-Personality="@((int)personalityType)">@(personalityType.ToString())</a>
+                }
+                <hr />
+                <h5>數值</h5>
+                <a asp-route-Quality="">所有</a>
+                @foreach (var qualityType in Enum.GetValues(typeof(Mystina.Models.QualityType)))
+                {
+                    <span>、</span>
+                    <a asp-route-Quality="@((int)qualityType)">@(qualityType.ToString().Trim('_'))</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="card my-3">
+        <h5 class="mb-0">
+            <button class="btn btn-link" data-toggle="collapse" data-target="#search-collapse">
+                條件搜尋
+            </button>
+        </h5>
+        <div class="collapse" id="search-collapse">
+            <div class="card-body">
+                <div class="form-horizontal">
+                    <form method="get">
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="MinLevel">最低等級</label>
+                            <input asp-for="MinLevel" type="number" class="form-control" value="0" min="0" max="100" />
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="MaxLevel">最高等級</label>
+                            <input asp-for="MaxLevel" type="number" class="form-control" value="100" min="0" max="100" />
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Name">名稱</label>
+                            <input asp-for="Name" type="text" class="form-control" />
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Occupation">拜官</label>
+                            <select asp-for="Occupation" asp-items="@Model.Occupations" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Attribute">屬性</label>
+                            <select asp-for="Attribute" asp-items="@Model.Attributes" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Personality">個性</label>
+                            <select asp-for="Personality" asp-items="@Model.Personalitys" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Quality">數值</label>
+                            <select asp-for="Quality" asp-items="@Model.Qualitys" class="form-control"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="EquipmentCard">裝備卡名稱</label>
+                            <input asp-for="EquipmentCard" type="text" class="form-control" />
+                        </div>
+                        <div class="text-right">
+                            <input type="submit" class="btn btn-primary" value="搜尋" />
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container d-none d-lg-block">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr class="table-info text-center">
+                <th>名稱</th>
+                <th>等級</th>
+                <th>拜官</th>
+                <th>屬性</th>
+                <th>個性</th>
+                <th>數值</th>
+                <th>力量</th>
+                <th>智慧</th>
+                <th>體質</th>
+                <th>敏捷</th>
+                <th>運氣</th>
+                <th>積極度</th>
+                <th colspan="2">裝備卡</th>
+                <th>天生技</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hero in Model.Heros)
+            {
+                <tr class="text-center">
+                    <td><a asp-page="/Heros/Details" asp-route-Guid="@hero.Guid">@hero.Name</a></td>
+                    <td>@hero.Level</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.OccupationType), hero.Occupation)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.AttributeType), hero.Attribute)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.PersonalityType), hero.Personality)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.QualityType), hero.Quality).Trim('_')</td>
+                    <td>@hero.STR</td>
+                    <td>@hero.INT</td>
+                    <td>@hero.VIT</td>
+                    <td>@hero.DEX</td>
+                    <td>@hero.LUK</td>
+                    <td>@hero.Positivity</td>
+                    <td>
+                        @if (hero.EquipmentCards.Count > 0)
+                        {
+                            var equipmentCard = hero.EquipmentCards[0];
+                            <a class="alert-anchor" href="#"
+                               onclick="showEquipmentCardModal('@(equipmentCard.Name)', '@(hero.Name)', '@(equipmentCard.Level)', '@(equipmentCard.ToString())', '@(equipmentCard.Magnification)%');">@equipmentCard.Name</a>
+                        }
+                    </td>
+                    <td>
+                        @if (hero.EquipmentCards.Count > 1)
+                        {
+                            var equipmentCard = hero.EquipmentCards[1];
+                            <a class="alert-anchor" href="#"
+                               onclick="showEquipmentCardModal('@(equipmentCard.Name)', '@(hero.Name)', '@(equipmentCard.Level)', '@(equipmentCard.ToString())', '@(equipmentCard.Magnification)%');">@equipmentCard.Name</a>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(hero.IntrinsicSkillDetail))
+                        {
+                            <a class="alert-anchor" href="#"
+                               onclick="showIntrinsicSkillModal('@(hero.IntrinsicSkill)', '@(hero.Name)', '@(hero.IntrinsicSkillDetail)');">@(hero.IntrinsicSkill)</a>
+                        }
+                        else
+                        {
+                            <span>@hero.IntrinsicSkill</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="container d-none d-sm-block d-md-block d-lg-none">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr class="table-info text-center">
+                <th>名稱</th>
+                <th>等級</th>
+                <th>拜官</th>
+                <th>屬性</th>
+                <th>個性</th>
+                <th>數值</th>
+                <th>積極度</th>
+                <th class="text-left">裝備卡</th>
+                <th>天生技</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hero in Model.Heros)
+            {
+                <tr class="text-center">
+                    <td><a asp-page="/Heros/Details" asp-route-Guid="@hero.Guid">@hero.Name</a></td>
+                    <td>@hero.Level</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.OccupationType), hero.Occupation)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.AttributeType), hero.Attribute)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.PersonalityType), hero.Personality)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.QualityType), hero.Quality).Trim('_')</td>
+                    <td>@hero.Positivity</td>
+                    <td class="text-left">
+                        @foreach (var equipmentCard in hero.EquipmentCards)
+                        {
+                            @if (!equipmentCard.Equals(hero.EquipmentCards.First()))
+                            {
+                                <span>、</span>
+                            }
+                            <a class="alert-anchor" href="#"
+                               onclick="showEquipmentCardModal('@(equipmentCard.Name)', '@(hero.Name)', '@(equipmentCard.Level)', '@(equipmentCard.ToString())', '@(equipmentCard.Magnification)%');">@equipmentCard.Name</a>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(hero.IntrinsicSkillDetail))
+                        {
+                            <a class="alert-anchor" href="#"
+                               onclick="showIntrinsicSkillModal('@(hero.IntrinsicSkill)', '@(hero.Name)', '@(hero.IntrinsicSkillDetail)');">@(hero.IntrinsicSkill)</a>
+                        }
+                        else
+                        {
+                            <span>@hero.IntrinsicSkill</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="container d-sm-none">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr class="table-info text-center">
+                <th class="td-col-2">名稱</th>
+                <th class="td-col-2">等級</th>
+                <th class="td-col-2">拜官</th>
+                <th class="td-col-2">屬性</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var hero in Model.Heros)
+            {
+                <tr class="text-center">
+                    <td><a asp-page="/Heros/Details" asp-route-Guid="@hero.Guid">@hero.Name</a></td>
+                    <td>@hero.Level</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.OccupationType), hero.Occupation)</td>
+                    <td>@Enum.GetName(typeof(Mystina.Models.AttributeType), hero.Attribute)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="equipmentCardModal" tabindex="-1" role="dialog" aria-labelledby="equipmentCardModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title" name="equipmentCardName"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12 col-sm-6 text-center">
+                        <img class="img-thumbnail" name="equipmentCardImage" />
+                    </div>
+                    <div class="col-12 d-sm-none">
+                        <hr />
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <ul>
+                            <li>英雄名稱：<span name="heroNameSpan"></span></li>
+                            <li>裝備等級：<span name="equipmentCardLevelSpan"></span></li>
+                            <li>裝備數值：<span name="equipmentCardValueSpan"></span></li>
+                            <li>專卡倍率：<span name="equipmentCardRateSpan"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="intrinsicSkillModal" tabindex="-1" role="dialog" aria-labelledby="intrinsicSkillModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title" name="intrinsicSkillName"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>持有英雄：<span name="heroNameSpan"></span></li>
+                    <li>技能說明：<span name="intrinsicSkillDetailSpan"></span></li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

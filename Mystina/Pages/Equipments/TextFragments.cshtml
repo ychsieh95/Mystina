@@ -1,0 +1,815 @@
+@page
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "文字碎片";
+}
+
+@section styles
+    {
+    <link rel="stylesheet" href="~/lib/table-col-width/css/table-col-width.min.css" type="text/css" />
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#text-fragment-description-collapse">
+                        文字碎片說明
+                    </button>
+                </h5>
+                <div class="collapse" id="text-fragment-description-collapse">
+                    <div class="card-body">
+                        <p>組合方式</p>
+                        <ol>
+                            <li>於梁山古董鋪找古文學士 徐契 (x25, y54)，可把4~8個文字碎片與裝備（需有空洞）一起組合，將會增加特殊效果能力，使用越多文字組合出來的效果會越強。</li>
+                            <li>作用類似現有的裝備符石配方，但不需要配方書。</li>
+                            <li>組合一次只會使用掉一空洞。</li>
+                            <li>產生特殊效果如下：
+                                <ul>
+                                    <li>XX技能傷害增加</li>
+                                    <li>XX技能冷卻時間減少</li>
+                                    <li>XX技能冷卻時間減少</li>
+                                    <li>XX技能施展時間減少</li>
+                                </ul>
+                            </li>
+                        </ol>
+                        <span style="color: red;">※產生出來的效果數值為浮動，並非固定。</span>
+                        <hr />
+                        <p>注意事項</p>
+                        <ul>
+                            <li>使用文片組合可能發生與職業裝不符合情況，例如咒殺出現在武神用的裝備上面。但產生不了任何效果。</li>
+                            <li>組合效果數量隨著營運狀況逐一新增添加組合。</li>
+                            <li>新增物理強度、法術強度，全新數值。</li>
+                            <li>新增法術強度等同智慧作用。</li>
+                        </ul>
+                        <hr />
+                        <p>獲得來源</p>
+                        <ul>
+                            <li>亞特蘭提斯支線任務</li>
+                            <li>於未鑑定的古物中開啟</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#text-fragments-collapse">
+                        文字碎片
+                    </button>
+                </h5>
+                <div class="collapse" id="text-fragments-collapse">
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>文昌</td>
+                                    <td>擎羊</td>
+                                    <td>天魁</td>
+                                    <td>文曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>陀羅</td>
+                                    <td>天鉞</td>
+                                    <td>左輔</td>
+                                    <td>祿存</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>火</td>
+                                    <td>地空</td>
+                                    <td>右弼</td>
+                                    <td>天馬</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>鈴</td>
+                                    <td>地劫</td>
+                                    <td>太陽</td>
+                                    <td>天府</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>天相</td>
+                                    <td>武曲</td>
+                                    <td>太陰</td>
+                                    <td>天梁</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>紫微</td>
+                                    <td>天同</td>
+                                    <td>貪狼</td>
+                                    <td>七殺</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>天機</td>
+                                    <td>廉貞</td>
+                                    <td>巨門</td>
+                                    <td>破軍</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#text-fragment-weapon-collapse">
+                        文字碎片武器組合
+                    </button>
+                </h5>
+                <div class="collapse" id="text-fragment-weapon-collapse">
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr class="table-info text-center">
+                                    <th>對應職業技能</th>
+                                    <th>文片技能名稱</th>
+                                    <th>裝備類型</th>
+                                    <th>組合方式</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>武技</td>
+                                    <td>嗜血</td>
+                                    <td>武器</td>
+                                    <td>左輔、右弼、文昌、紫微、天機</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>箭技</td>
+                                    <td>穿楊箭</td>
+                                    <td>武器</td>
+                                    <td>左輔、右弼、陀羅、紫微、天機</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>體技</td>
+                                    <td>大力黃金腳</td>
+                                    <td>武器</td>
+                                    <td>左輔、文昌、天馬、紫微、天機</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>咒術</td>
+                                    <td>咒殺</td>
+                                    <td>武器</td>
+                                    <td>左輔、文曲、祿存、紫微、天機</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>金</td>
+                                    <td>金坷垃</td>
+                                    <td>武器</td>
+                                    <td>右弼、文昌、文曲、紫微、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>木</td>
+                                    <td>木力士</td>
+                                    <td>武器</td>
+                                    <td>右弼、文昌、擎羊、紫微、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>水</td>
+                                    <td>斷水流</td>
+                                    <td>武器</td>
+                                    <td>右弼、文曲、天馬、紫微、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>火</td>
+                                    <td>不境之火</td>
+                                    <td>武器</td>
+                                    <td>右弼、祿存、天馬、紫微、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>土</td>
+                                    <td>地動</td>
+                                    <td>武器</td>
+                                    <td>右弼、天馬、擎羊、紫微、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>霧擊</td>
+                                    <td>散霧</td>
+                                    <td>武器</td>
+                                    <td>左輔、祿存、擎羊、紫微、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>霸槍法</td>
+                                    <td>霸王之勇</td>
+                                    <td>武器</td>
+                                    <td>祿存、天馬、陀羅、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>御武術</td>
+                                    <td>騎乘</td>
+                                    <td>武器</td>
+                                    <td>文曲、天馬、擎羊、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>斬刀技</td>
+                                    <td>大刀一剁</td>
+                                    <td>武器</td>
+                                    <td>文昌、天馬、擎羊、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>機關術</td>
+                                    <td>四靈之術</td>
+                                    <td>武器</td>
+                                    <td>文昌、文曲、陀羅、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>裝甲術</td>
+                                    <td>金鐘罩</td>
+                                    <td>武器</td>
+                                    <td>右弼、擎羊、陀羅、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>神射術</td>
+                                    <td>弓道</td>
+                                    <td>武器</td>
+                                    <td>右弼、祿存、天馬、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>暗殺術</td>
+                                    <td>撲殺</td>
+                                    <td>武器</td>
+                                    <td>右弼、文曲、祿存、天機、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>符打術</td>
+                                    <td>懲戒</td>
+                                    <td>武器</td>
+                                    <td>左輔、天馬、陀羅、紫微、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>蠱毒術</td>
+                                    <td>猛毒</td>
+                                    <td>武器</td>
+                                    <td>右弼、文曲、祿存、天機、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>毒霧術</td>
+                                    <td>腐蝕</td>
+                                    <td>武器</td>
+                                    <td>文昌、文曲、擎羊、天機、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>活祭</td>
+                                    <td>魁儡</td>
+                                    <td>武器</td>
+                                    <td>文曲、祿存、天馬、天機、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>血魔術</td>
+                                    <td>惡魔奉獻</td>
+                                    <td>武器</td>
+                                    <td>左輔、天馬、擎羊、天機、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>靈行術</td>
+                                    <td>靈魂奔跑</td>
+                                    <td>武器</td>
+                                    <td>左輔、文昌、擎羊、天機、太陽</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>法寶</td>
+                                    <td>空間</td>
+                                    <td>武器</td>
+                                    <td>左輔、右弼、祿存、天機、太陽</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#text-fragment-body-collapse">
+                        文字碎片身體組合
+                    </button>
+                </h5>
+                <div class="collapse" id="text-fragment-body-collapse">
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr class="table-info text-center">
+                                    <th>對應職業技能</th>
+                                    <th>文片技能名稱</th>
+                                    <th>裝備類型</th>
+                                    <th>組合方式</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>武技</td>
+                                    <td>斬殺魄力</td>
+                                    <td>身體</td>
+                                    <td>左輔、右弼、文曲、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>箭技</td>
+                                    <td>精準目標</td>
+                                    <td>身體</td>
+                                    <td>左輔、文昌、文曲、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>金</td>
+                                    <td>金石在</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、祿存、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>木</td>
+                                    <td>鐵木辛</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、陀羅、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>水</td>
+                                    <td>水幕</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、擎羊、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>火</td>
+                                    <td>燒毀</td>
+                                    <td>身體</td>
+                                    <td>右弼、祿存、擎羊、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>土</td>
+                                    <td>大地衰弱</td>
+                                    <td>身體</td>
+                                    <td>右弼、天馬、陀羅、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>回復</td>
+                                    <td>療育</td>
+                                    <td>身體</td>
+                                    <td>左輔、文曲、陀羅、紫微、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>霧擊</td>
+                                    <td>霧裡看花</td>
+                                    <td>身體</td>
+                                    <td>左輔、祿存、陀羅、紫微、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>兵法學</td>
+                                    <td>孫子兵法</td>
+                                    <td>身體</td>
+                                    <td>天馬、擎羊、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>霸槍法</td>
+                                    <td>快戰</td>
+                                    <td>身體</td>
+                                    <td>祿存、天馬、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>御武術</td>
+                                    <td>駕馬</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>神武術</td>
+                                    <td>神體</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、天馬、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>斬刀技</td>
+                                    <td>緩刀</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>機關術</td>
+                                    <td>齒輪傳動</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>裝甲術</td>
+                                    <td>護體</td>
+                                    <td>身體</td>
+                                    <td>右弼、天馬、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>神射術</td>
+                                    <td>緩弓</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>暗殺術</td>
+                                    <td>遁於無形</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>天壇術</td>
+                                    <td>府祭</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、天馬、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>遁甲學</td>
+                                    <td>八門</td>
+                                    <td>身體</td>
+                                    <td>左輔、天馬、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>元武術</td>
+                                    <td>元氣道</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、祿存、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>真道學</td>
+                                    <td>道家神學</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>秘藥學</td>
+                                    <td>黃耆湯</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>經絡學</td>
+                                    <td>手三陽經</td>
+                                    <td>身體</td>
+                                    <td>文昌、擎羊、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>天醫術</td>
+                                    <td>傷寒雜病論</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>蠱毒術</td>
+                                    <td>烈毒</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、天馬、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>毒霧術</td>
+                                    <td>衰退</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>活祭</td>
+                                    <td>崩壞</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、擎羊、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>血魔術</td>
+                                    <td>人性奉獻</td>
+                                    <td>身體</td>
+                                    <td>左輔、天馬、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>靈行術</td>
+                                    <td>靈魂之怒</td>
+                                    <td>身體</td>
+                                    <td>左輔、文昌、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>法寶</td>
+                                    <td>靈寶</td>
+                                    <td>身體</td>
+                                    <td>左輔、右弼、天馬、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>仙靈術</td>
+                                    <td>詩魂</td>
+                                    <td>身體</td>
+                                    <td>文曲、擎羊、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>兵法學</td>
+                                    <td>兵家至聖</td>
+                                    <td>身體</td>
+                                    <td>祿存、擎羊、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>霸槍法</td>
+                                    <td>快槍</td>
+                                    <td>身體</td>
+                                    <td>文曲、擎羊、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>神武術</td>
+                                    <td>神行</td>
+                                    <td>身體</td>
+                                    <td>文昌、擎羊、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>斬刀技</td>
+                                    <td>快刀</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>機關術</td>
+                                    <td>卯榫結構</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、天馬、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>裝甲術</td>
+                                    <td>加速裝置</td>
+                                    <td>身體</td>
+                                    <td>右弼、天馬、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>神射術</td>
+                                    <td>速弓</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>暗殺術</td>
+                                    <td>神乎其技</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>天壇術</td>
+                                    <td>再祭</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、文曲、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>遁甲學</td>
+                                    <td>奇門</td>
+                                    <td>身體</td>
+                                    <td>左輔、天馬、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>元武術</td>
+                                    <td>動力學</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、天馬、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>真道學</td>
+                                    <td>真理</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、天馬、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>秘藥學</td>
+                                    <td>異界藥材</td>
+                                    <td>身體</td>
+                                    <td>文昌、天馬、擎羊、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>經絡學</td>
+                                    <td>足之三陽經</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、天馬、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>天醫術</td>
+                                    <td>針灸甲乙經</td>
+                                    <td>身體</td>
+                                    <td>文曲、天馬、擎羊、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>蠱毒術</td>
+                                    <td>厄毒</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、擎羊、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>毒霧術</td>
+                                    <td>瘟疫</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、天馬、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>活祭</td>
+                                    <td>裂變</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>血魔術</td>
+                                    <td>無機物奉獻</td>
+                                    <td>身體</td>
+                                    <td>左輔、擎羊、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>靈行術</td>
+                                    <td>靈體之善</td>
+                                    <td>身體</td>
+                                    <td>左輔、文曲、祿存、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>法寶</td>
+                                    <td>法器</td>
+                                    <td>身體</td>
+                                    <td>左輔、右弼、天馬、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>仙靈術</td>
+                                    <td>畫仙</td>
+                                    <td>身體</td>
+                                    <td>祿存、天馬、擎羊、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>武技</td>
+                                    <td>劍舞</td>
+                                    <td>身體</td>
+                                    <td>左輔、右弼、祿存、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>箭技</td>
+                                    <td>元氣箭氣</td>
+                                    <td>身體</td>
+                                    <td>左輔、文昌、祿存、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>體技</td>
+                                    <td>飛踢</td>
+                                    <td>身體</td>
+                                    <td>左輔、文昌、擎羊、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>五行</td>
+                                    <td>信念</td>
+                                    <td>身體</td>
+                                    <td>左輔、文昌、陀羅、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>咒術</td>
+                                    <td>衰弱</td>
+                                    <td>身體</td>
+                                    <td>左輔、文曲、擎羊、紫微、天機</td>
+                                </tr><tr class="text-center">
+                                    <td>金</td>
+                                    <td>金石快</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、天馬、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>木</td>
+                                    <td>阿里神木</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、祿存、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>水</td>
+                                    <td>流水</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、陀羅、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>火</td>
+                                    <td>本生燈焰</td>
+                                    <td>身體</td>
+                                    <td>右弼、祿存、陀羅、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>土</td>
+                                    <td>大地的祝福</td>
+                                    <td>身體</td>
+                                    <td>右弼、擎羊、陀羅、紫微、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>回復</td>
+                                    <td>刻刻</td>
+                                    <td>身體</td>
+                                    <td>左輔、祿存、天馬、紫微、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>霧擊</td>
+                                    <td>散霧</td>
+                                    <td>身體</td>
+                                    <td>左輔、天馬、擎羊、紫微、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>霸槍法</td>
+                                    <td>神武一槍</td>
+                                    <td>身體</td>
+                                    <td>文曲、天馬、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>御武術</td>
+                                    <td>踏雪</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、擎羊、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>神武術</td>
+                                    <td>武鬥乾坤</td>
+                                    <td>身體</td>
+                                    <td>文昌、天馬、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>斬刀技</td>
+                                    <td>裂刀</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、天馬、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>機關術</td>
+                                    <td>擺件系統</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、祿存、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>裝甲術</td>
+                                    <td>動力裝置</td>
+                                    <td>身體</td>
+                                    <td>右弼、祿存、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>神射術</td>
+                                    <td>裂弓</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、天馬、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>暗殺術</td>
+                                    <td>暗影迷蹤</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、天馬、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>天壇術</td>
+                                    <td>速祭</td>
+                                    <td>身體</td>
+                                    <td>左輔、擎羊、陀羅、天機、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>元武術</td>
+                                    <td>宗氏庇護</td>
+                                    <td>身體</td>
+                                    <td>文昌、文曲、擎羊、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>真道學</td>
+                                    <td>黃帝內經</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、擎羊、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>秘藥學</td>
+                                    <td>精良密藥</td>
+                                    <td>身體</td>
+                                    <td>文昌、天馬、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>經絡學</td>
+                                    <td>奇經八詠</td>
+                                    <td>身體</td>
+                                    <td>文曲、祿存、擎羊、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>天醫術</td>
+                                    <td>本草綱目</td>
+                                    <td>身體</td>
+                                    <td>文曲、天馬、陀羅、太陽、武曲</td>
+                                </tr><tr class="text-center">
+                                    <td>蠱毒術</td>
+                                    <td>災禍</td>
+                                    <td>身體</td>
+                                    <td>右弼、文曲、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>毒霧術</td>
+                                    <td>敗血症</td>
+                                    <td>身體</td>
+                                    <td>文昌、祿存、擎羊、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>活祭</td>
+                                    <td>解放</td>
+                                    <td>身體</td>
+                                    <td>文曲、天馬、擎羊、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>血魔術</td>
+                                    <td>哥布林奉獻</td>
+                                    <td>身體</td>
+                                    <td>右弼、文昌、文曲、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>靈行術</td>
+                                    <td>魂體之奔</td>
+                                    <td>身體</td>
+                                    <td>左輔、文曲、天馬、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>法寶</td>
+                                    <td>珍品</td>
+                                    <td>身體</td>
+                                    <td>左輔、右弼、陀羅、天機、太陽</td>
+                                </tr><tr class="text-center">
+                                    <td>仙靈術</td>
+                                    <td>詞靈</td>
+                                    <td>身體</td>
+                                    <td>祿存、天馬、陀羅、太陽、武曲</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#text-fragment-special-collapse">
+                        文字碎片特殊組合
+                    </button>
+                </h5>
+                <div class="collapse" id="text-fragment-special-collapse">
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr class="table-info text-center">
+                                    <th>對應職業技能</th>
+                                    <th>裝備類型</th>
+                                    <th>組合方式</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="text-center">
+                                    <td>鋼鐵 Lv1</td>
+                                    <td>不限位置</td>
+                                    <td>文昌、祿存、擎羊、陀羅</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>鋼鐵 Lv2</td>
+                                    <td>不限位置</td>
+                                    <td>文昌、祿存、擎羊、天機</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>鋼鐵 Lv3</td>
+                                    <td>不限位置</td>
+                                    <td>文昌、祿存、擎羊、天機、太陽、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>祕法 Lv1</td>
+                                    <td>不限位置</td>
+                                    <td>文昌、祿存、天馬、擎羊</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>祕法 Lv2</td>
+                                    <td>不限位置</td>
+                                    <td>文昌、祿存、天馬、紫微</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>祕法 Lv3</td>
+                                    <td>不限位置</td>
+                                    <td>文昌、祿存、天馬、紫微、太陽、武曲</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>童話</td>
+                                    <td>不限位置</td>
+                                    <td>左輔、左輔、左輔、文曲、文曲、祿存</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>彩虹</td>
+                                    <td>坐騎</td>
+                                    <td>左輔、左輔、右弼、右弼</td>
+                                </tr>
+                                <tr class="text-center">
+                                    <td>夢境</td>
+                                    <td>武器</td>
+                                    <td>右弼、右弼、文昌、文昌、文曲、祿存、天馬</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

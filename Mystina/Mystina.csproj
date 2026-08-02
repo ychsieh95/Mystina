@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Pages\Resources\RoleReuipmentImages\FengShuiShi\**" />
+    <Compile Remove="Pages\Resources\RoleReuipmentImages\QiaoJiang\**" />
+    <Content Remove="Pages\Resources\RoleReuipmentImages\FengShuiShi\**" />
+    <Content Remove="Pages\Resources\RoleReuipmentImages\QiaoJiang\**" />
+    <EmbeddedResource Remove="Pages\Resources\RoleReuipmentImages\FengShuiShi\**" />
+    <EmbeddedResource Remove="Pages\Resources\RoleReuipmentImages\QiaoJiang\**" />
+    <None Remove="Pages\Resources\RoleReuipmentImages\FengShuiShi\**" />
+    <None Remove="Pages\Resources\RoleReuipmentImages\QiaoJiang\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.79" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.10" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.10" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="RestSharp" Version="112.1.0" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.12" />
+    <PackageReference Include="Telegram.Bot" Version="18.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="files\database\" />
+    <Folder Include="wwwroot\images\heros\1020\" />
+    <Folder Include="wwwroot\images\heros\750\" />
+    <Folder Include="wwwroot\images\heros\770\" />
+    <Folder Include="wwwroot\images\heros\780\" />
+    <Folder Include="wwwroot\images\heros\870\" />
+    <Folder Include="wwwroot\images\passive-skill-cards\" />
+    <Folder Include="wwwroot\images\quests\atlantis\side\" />
+    <Folder Include="wwwroot\images\resources\fixed-windows-10-lag\" />
+    <Folder Include="wwwroot\lib\fonts\css\" />
+    <Folder Include="wwwroot\lib\cookie-controller\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="files\database\message-board.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="files\database\mystina.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,166 @@
+@page
+@model Mystina.Pages.MessageBoard.IndexModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "留言板";
+}
+
+@section body_scripts {
+    <script type="text/javascript">
+        const switchMode = function (mode, guid = '') {
+            switch (mode) {
+                case 'main':
+                    console.log(1);
+                    $('#Topic').prop('readonly', false);
+                    $('#Topic').prop('required', true);
+                    $('#Topic').val('');
+                    $('#topic-div').show();
+                    $('#ReplyGuid').val('');
+                    break;
+
+                case 'reply':
+                    console.log(2);
+                    $('#Topic').prop('readonly', true);
+                    $('#Topic').prop('required', false);
+                    $('#Topic').val('');
+                    $('#topic-div').hide();
+                    $('#ReplyGuid').val(guid);
+                    break;
+            }
+        }
+
+        const setReply = function (guid) {
+            switchMode('reply', guid)
+            $('#post-collapse').collapse('show');
+
+            let offset = $('#post-collapse').offset();
+            offset.left -= 20;
+            offset.top -= 20;
+            $('html, body').animate({
+                scrollTop: offset.top,
+                scrollLeft: offset.left
+            });
+        }
+
+        const clearMessage = function () {
+            $('#Content').val('');
+        }
+
+        const clearReply = function () {
+            switchMode('main');
+        }
+
+        $(document).ready(function () {
+            if (screen.width < 567)
+                $('.h-captcha').attr('data-size', 'compact');
+            else
+                $('.h-captcha').attr('data-size', 'normal');
+        });
+    </script>
+    <script src="https://hcaptcha.com/1/api.js" async defer></script>
+}
+
+<div class="container">
+    <div asp-validation-summary="All" class="my-3"></div>
+    <div class="card">
+        <h5 class="mb-0">
+            <button class="btn btn-link" data-toggle="collapse" data-target="#post-collapse">
+                發表留言
+            </button>
+        </h5>
+        <div class="collapse" id="post-collapse">
+            <form method="post">
+                <div class="card-body">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Username">使用者名稱</label>
+                            <input asp-for="Username" type="text" class="form-control" maxlength="20" required />
+                        </div>
+                        <div class="form-group" id="topic-div">
+                            <label class="bmd-label-floating" for="Topic">留言主題</label>
+                            <input asp-for="Topic" type="text" class="form-control" maxlength="20" required />
+                        </div>
+                        <div class="form-group">
+                            <label class="bmd-label-floating" for="Content">留言內容</label>
+                            <textarea asp-for="Content" class="form-control" rows="5" maxlength="1000" require></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="ReplyGuid">回覆留言</label>
+                            <div class="input-group">
+                                <input asp-for="ReplyGuid" type="text" class="form-control" readonly />
+                                <button class="btn bg-transparent" style="margin-left: -40px; z-index: 100;" onclick="clearReply(); event.preventDefault();">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="h-captcha" data-sitekey="@ViewData["SiteKey"]"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right mr-3">
+                    <a class="btn btn-warning alert-anchor" href="#" onclick="clearMessage();">清除</a>
+                    <input type="submit" class="btn btn-primary" value="留言" />
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-12">
+            <div class="card border-primary">
+                <h5 class="card-header text-white bg-primary">常見問題回覆</h5>
+                <div class="card-body">
+                    <p class="card-text">
+                        Q：我想要提供資料或圖片，如何給？
+                        <br />
+                        A：請直接張貼於留言版或來信至 <a href="mailto:ychsieh95@gmail.com"><strong>ychsieh95@gmail.com</strong></a>。
+                    </p>
+                    <p class="card-text"><small class="text-muted"><strong>Holey (Administrator)</strong> | 2020-06-08 00:00:00</small></p>
+                </div>
+            </div>
+        </div>
+        @foreach (var message in Model.Messages)
+        {
+            <div class="col-12 col-sm-6 col-md-4 mt-3">
+                <div class="card">
+                    <h5 class="card-header">
+                        @message.Topic
+                        <small>
+                            <a class="alert-anchor" href="#" onclick="setReply('@message.Guid');"><i class="fas fa-reply fa-fw"></i></a>
+                            <a asp-page="/MessageBoard/Details" asp-route-Guid="@message.Guid"><i class="fas fa-list-alt fa-fw"></i></a>
+                        </small>
+                    </h5>
+                    <div class="card-body">
+                        <p class="card-text" style="white-space: pre-wrap;">@message.Content</p>
+                        <p class="card-text"><small class="text-muted">@message.Username | @message.DateTime.ToString("yyyy-MM-dd HH:mm:ss")</small></p>
+                        @if (message.Replys.Count > 0)
+                        {
+                            foreach (var reply in message.Replys)
+                            {
+                                <hr />
+                                <p class="card-text" style="white-space: pre-wrap;">@reply.Content</p>
+                                if (@reply.Username == "ssas1115577")
+                                {
+                                    <p class="card-text"><small class="text-muted"><strong>Holey (Administrator)</strong> | @reply.DateTime.ToString("yyyy-MM-dd HH:mm:ss")</small></p>
+                                }
+                                else
+                                {
+                                    <p class="card-text"><small class="text-muted">@reply.Username | @reply.DateTime.ToString("yyyy-MM-dd HH:mm:ss")</small></p>
+                                }
+
+                                @if (message.Replys.Count > 2 && message.Replys.IndexOf(reply) == 1)
+                                {
+                                    <hr />
+                                    <div class="text-center">
+                                        <a asp-page="/MessageBoard/Details" asp-route-Guid="@message.Guid">...進入完整留言串...</a>
+                                    </div>
+                                    break;
+                                }
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,173 @@
+@page "{Guid}"
+@model Mystina.Pages.Heros.DetailsModel
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "英雄資訊";
+}
+
+@section body_scripts
+{
+    <script type="text/javascript">
+        const showImageModal = (img) => {
+            $('img[name="imagePreview"]').attr('src', $(img).attr('src'));
+            $('#imageModal').modal('show');
+        }
+
+        const showEquipmentCardModal = (equipmentCardName, heroName, equipmentCardLevel, equipmentCardValue, equipmentCardRate) => {
+            $('[name="equipmentCardName"]').text(equipmentCardName);
+            $('img[name="equipmentCardImage"]').attr('src', '/images/equipment-cards/' + equipmentCardName + '_' + heroName + '.jpg');
+            $('img[name="equipmentCardImage"]').attr(equipmentCardName);
+            $('[name="heroNameSpan"]').text(heroName);
+            $('[name="equipmentCardLevelSpan"]').text(equipmentCardLevel);
+            $('[name="equipmentCardValueSpan"]').text(equipmentCardValue);
+            $('[name="equipmentCardRateSpan"]').text(equipmentCardRate);
+            $('#equipmentCardModal').modal('show');
+        }
+    </script>
+}
+
+<div class="container">
+    <div asp-validation-summary="All" class="my-3"></div>
+    @if (Model.Hero != null)
+    {
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8">
+                <div class="card border-primary">
+                    <h5 class="card-header text-white bg-primary">@Model.Hero.Name</h5>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                @if (string.IsNullOrEmpty(Model.HeroCoverImageUrl))
+                                {
+                                    <p style="color: red; text-align: center;">正面圖片從缺，歡迎提供</p>
+                                }
+                                else
+                                {
+                                    <div class="text-center">
+                                        <img src="~/images/heros/@Model.HeroCoverImageUrl" class="img-thumbnail" style="max-width: 100%;"
+                                             onclick="showImageModal(this);" />
+                                    </div>
+                                }
+                            </div>
+                            <div class="col-6">
+                                @if (string.IsNullOrEmpty(Model.HeroBackImageUrl))
+                                {
+                                    <p style="color: red; text-align: center;">背面圖片從缺，歡迎提供</p>
+                                }
+                                else
+                                { <div class="text-center">
+                                        <img src="~/images/heros/@Model.HeroBackImageUrl" class="img-thumbnail" style="max-width: 100%;"
+                                             onclick="showImageModal(this);" />
+                                    </div>
+                                }
+                            </div>
+                            <div class="col-12">
+                                <hr />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card">
+                                    <div class="card-header">基本資訊</div>
+                                    <div class="card-body">
+                                        <ul>
+                                            <li>等　級：@Model.Hero.Level</li>
+                                            <li>拜　官：@Enum.GetName(typeof(Mystina.Models.OccupationType), Model.Hero.Occupation)</li>
+                                            <li>命　別：@Model.Hero.Fate</li>
+                                            <li>五　行：@Enum.GetName(typeof(Mystina.Models.AttributeType), Model.Hero.Attribute)</li>
+                                            <li>個　性：@Enum.GetName(typeof(Mystina.Models.PersonalityType), Model.Hero.Personality)</li>
+                                            <li>積極度：@Model.Hero.Positivity</li>
+                                            <li>天生技：@Model.Hero.IntrinsicSkill</li>
+                                            <li>
+                                                裝備卡
+                                                <ul>
+                                                    @foreach (var equipmentCard in Model.Hero.EquipmentCards)
+                                                    {
+                                                    <li>
+                                                        <a class="alert-anchor" href="#"
+                                                           onclick="showEquipmentCardModal('@(equipmentCard.Name)', '@(Model.Hero.Name)', '@(equipmentCard.Level)', '@(equipmentCard.ToString())', '@(equipmentCard.Magnification)%');">@equipmentCard.Name</a>
+                                                    </li>
+                                                    }
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 d-md-none mb-3">
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="card">
+                                    <div class="card-header">數值指標</div>
+                                    <div class="card-body">
+                                        <ul>
+                                            <li>數　值：@Model.Hero.Quality.ToString().TrimStart('_')</li>
+                                            <li>力　量：@Model.Hero.STR</li>
+                                            <li>智　慧：@Model.Hero.INT</li>
+                                            <li>體　質：@Model.Hero.VIT</li>
+                                            <li>敏　捷：@Model.Hero.DEX</li>
+                                            <li>運　氣：@Model.Hero.LUK</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="modal fade" id="imageModal" tabindex="-1" role="dialog" aria-labelledby="imageModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title">Image View</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center">
+                    <img src="" name="imagePreview">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="equipmentCardModal" tabindex="-1" role="dialog" aria-labelledby="imageModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header alert-info">
+                <h5 class="modal-title" name="equipmentCardName"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-12 col-sm-6 text-center">
+                        <img class="img-thumbnail" name="equipmentCardImage" />
+                    </div>
+                    <div class="col-12 d-sm-none">
+                        <hr />
+                    </div>
+                    <div class="col-12 col-sm-6">
+                        <ul>
+                            <li>英雄名稱：<span name="heroNameSpan"></span></li>
+                            <li>裝備等級：<span name="equipmentCardLevelSpan"></span></li>
+                            <li>裝備數值：<span name="equipmentCardValueSpan"></span></li>
+                            <li>專卡倍率：<span name="equipmentCardRateSpan"></span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,665 @@
+@page
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "裝備";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="~/lib/table-col-width/css/table-col-width.min.css" type="text/css" />
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#market-collapse">
+                        裝備購買
+                    </button>
+                </h5>
+                <div class="collapse" id="market-collapse">
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr class="table-info">
+                                    <th>等級</th>
+                                    <th>地點</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>不限</td>
+                                    <td>青葉村</td>
+                                </tr>
+                                <tr>
+                                    <td>15</td>
+                                    <td>京城</td>
+                                </tr>
+                                <tr>
+                                    <td>20</td>
+                                    <td>郡業、川都</td>
+                                </tr>
+                                <tr>
+                                    <td>25</td>
+                                    <td>梁山</td>
+                                </tr>
+                                <tr>
+                                    <td>30</td>
+                                    <td>仙界雲海村</td>
+                                </tr>
+                                <tr>
+                                    <td>35</td>
+                                    <td>巨岩村</td>
+                                </tr>
+                                <tr>
+                                    <td>40</td>
+                                    <td>雷爵村、桑耶市集</td>
+                                </tr>
+                                <tr>
+                                    <td>50</td>
+                                    <td>赤羽村</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#processing-collapse">
+                        裝備加工
+                    </button>
+                </h5>
+                <div class="collapse" id="processing-collapse">
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead class="text-center">
+                                <tr class="table-info">
+                                    <th>加工等級</th>
+                                    <th>力量</th>
+                                    <th>敏捷</th>
+                                    <th>體質</th>
+                                    <th>智慧</th>
+                                    <th>運氣</th>
+                                    <th>生命</th>
+                                    <th>法力</th>
+                                    <th>金錢</th>
+                                    <th>掉寶</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                <tr>
+                                    <td>+0 ▶ +1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>12</td>
+                                    <td>6</td>
+                                    <td>1%</td>
+                                    <td>1%</td>
+                                </tr>
+                                <tr>
+                                    <td>+1 ▶ +2</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>12</td>
+                                    <td>6</td>
+                                    <td>1%</td>
+                                    <td>1%</td>
+                                </tr>
+                                <tr>
+                                    <td>+2 ▶ +3</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>12</td>
+                                    <td>6</td>
+                                    <td>1%</td>
+                                    <td>1%</td>
+                                </tr>
+                                <tr>
+                                    <td>+3 ▶ +4</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>24</td>
+                                    <td>12</td>
+                                    <td>2%</td>
+                                    <td>2%</td>
+                                </tr>
+                                <tr>
+                                    <td>+4 ▶ +5</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>24</td>
+                                    <td>12</td>
+                                    <td>2%</td>
+                                    <td>2%</td>
+                                </tr>
+                                <tr>
+                                    <td>+5 ▶ +6</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>24</td>
+                                    <td>12</td>
+                                    <td>2%</td>
+                                    <td>2%</td>
+                                </tr>
+                                <tr>
+                                    <td>+6 ▶ +7</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>48</td>
+                                    <td>24</td>
+                                    <td>4%</td>
+                                    <td>4%</td>
+                                </tr>
+                                <tr>
+                                    <td>+7 ▶ +8</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>48</td>
+                                    <td>24</td>
+                                    <td>4%</td>
+                                    <td>4%</td>
+                                </tr>
+                                <tr>
+                                    <td>+8 ▶ +9</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>4</td>
+                                    <td>48</td>
+                                    <td>24</td>
+                                    <td>4%</td>
+                                    <td>4%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-sm">
+                            <thead class="text-center">
+                                <tr class="table-info">
+                                    <th class="text-left">裝備項目</th>
+                                    <th>加工材料1</th>
+                                    <th>加工材料2</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                <tr class="table-secondary">
+                                    <td colspan="3">劍客系</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">頭盔</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">盔甲</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">甲靴</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">劍</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">刀</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">合金戰盔</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">合金戰甲</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">合金戰靴</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">長柄大刀</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">長戟</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr class="table-secondary">
+                                    <td colspan="3">術士系、風水系、藥師系</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">布帽</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">布袍</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">布靴</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">拂塵</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">招幡</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">藥鋤</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">彩帽</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">彩衣</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">彩鞋</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行獸牙</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">長鞭</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">軟劍</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">長棍</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">禪杖</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">竹簡</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">葫蘆</td>
+                                    <td>五行圖騰</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr class="table-secondary">
+                                    <td colspan="3">巧匠系</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">皮帽</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行蠶絲</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">皮甲</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行蠶絲</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">皮靴</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行蠶絲</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">弩弓</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">硬皮帽</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行蠶絲</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">硬皮甲</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行蠶絲</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">硬皮靴</td>
+                                    <td>五行獸牙</td>
+                                    <td>五行蠶絲</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">火箭筒</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">十字弩</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr class="table-secondary">
+                                    <td colspan="3">其他</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">頭飾</td>
+                                    <td>五行蠶絲</td>
+                                    <td>五行神木</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">眼睛飾品</td>
+                                    <td>五行神木</td>
+                                    <td>五行圖騰</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">嘴巴飾品</td>
+                                    <td>五行神木</td>
+                                    <td>五行圖騰</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-left">座騎</td>
+                                    <td>五行神木</td>
+                                    <td>五行圖騰</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr />
+                        <table class="table table-sm">
+                            <thead class="text-center">
+                                <tr class="table-info">
+                                    <th>加工等級</th>
+                                    <th>加工費用</th>
+                                    <th>成功機率</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                <tr>
+                                    <td>+0 ▶ +1</td>
+                                    <td>1000</td>
+                                    <td rowspan="3">80%</td>
+                                </tr>
+                                <tr>
+                                    <td>+1 ▶ +2</td>
+                                    <td>2000</td>
+                                </tr>
+                                <tr>
+                                    <td>+2 ▶ +3</td>
+                                    <td>3000</td>
+                                </tr>
+                                <tr>
+                                    <td>+3 ▶ +4</td>
+                                    <td>4000</td>
+                                    <td rowspan="3">50%</td>
+                                </tr>
+                                <tr>
+                                    <td>+4 ▶ +5</td>
+                                    <td>5000</td>
+                                </tr>
+                                <tr>
+                                    <td>+5 ▶ +6</td>
+                                    <td>6000</td>
+                                </tr>
+                                <tr>
+                                    <td>+6 ▶ +7</td>
+                                    <td>7000</td>
+                                    <td rowspan="3">20%</td>
+                                </tr>
+                                <tr>
+                                    <td>+7 ▶ +8</td>
+                                    <td>8000</td>
+                                </tr>
+                                <tr>
+                                    <td>+8 ▶ +9</td>
+                                    <td>9000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <hr />
+                        <table class="table table-sm">
+                            <thead>
+                                <tr class="table-info text-center">
+                                    <th>#</th>
+                                    <th>字首名稱</th>
+                                    <th class="text-left">成長值數據</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                <tr>
+                                    <td class="table-secondary text-center" colspan="3">兵器類</td>
+                                </tr>
+                                <tr>
+                                    <td>AA</td>
+                                    <td>精湛</td>
+                                    <td class="text-left">攻擊✕1.3<br />命中✕1.3<br />耐用✕1.3</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2">A</td>
+                                    <td>鋒利</td>
+                                    <td class="text-left">攻擊✕1.3<br />耐用✕1.3</td>
+                                </tr>
+                                <tr>
+                                    <td>輕快</td>
+                                    <td class="text-left">攻擊✕1.3<br />命中✕1.3</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3">B</td>
+                                    <td>威力</td>
+                                    <td class="text-left">攻擊✕1.15<br />耐用✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td>靈巧</td>
+                                    <td class="text-left">攻擊✕1.15<br />命中✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td>耐用</td>
+                                    <td class="text-left">命中✕1.15<br />耐用✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3">C</td>
+                                    <td>強襲</td>
+                                    <td class="text-left">攻擊✕1.15<br />耐用－（耐用✕5／10）</td>
+                                </tr>
+                                <tr>
+                                    <td>迅擊</td>
+                                    <td class="text-left">命中✕1.15<br />耐用－（耐用✕5／10）</td>
+                                </tr>
+                                <tr>
+                                    <td>堅固</td>
+                                    <td class="text-left">耐用✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td class="table-secondary text-center" colspan="3">防具類</td>
+                                </tr>
+                                <tr>
+                                    <td>AA</td>
+                                    <td>華麗</td>
+                                    <td class="text-left">防禦✕1.3<br />閃避✕1.3<br />耐用✕1.3</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2">A</td>
+                                    <td>堅硬</td>
+                                    <td class="text-left">防禦✕1.3<br />耐用✕1.3</td>
+                                </tr>
+                                <tr>
+                                    <td>迴避</td>
+                                    <td class="text-left">防禦✕1.3<br />閃避✕1.3</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3">B</td>
+                                    <td>保護</td>
+                                    <td class="text-left">防禦✕1.15<br />耐用✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td>流動</td>
+                                    <td class="text-left">防禦✕1.15<br />閃避✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td>耐用</td>
+                                    <td class="text-left">閃避✕1.15<br />耐用✕1.15</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3">C</td>
+                                    <td>屏障</td>
+                                    <td class="text-left">防禦✕1.15<br />耐用－（耐用✕5／10）</td>
+                                </tr>
+                                <tr>
+                                    <td>機動</td>
+                                    <td class="text-left">閃避✕1.15<br />耐用－（耐用✕5／10）</td>
+                                </tr>
+                                <tr>
+                                    <td>堅固</td>
+                                    <td class="text-left">耐用✕1.15</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12">
+            <div class="card mt-3">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#hole-collapse">
+                        裝備打洞
+                    </button>
+                </h5>
+                <div class="collapse" id="hole-collapse">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 mb-2 bg-info bg-gradient text-white text-center">轉職前</div>
+                                <table class="table table-sm">
+                                    <thead class="text-center">
+                                        <tr class="table-info">
+                                            <th class="text-left">裝備部位</th>
+                                            <th>+1 ~ +3</th>
+                                            <th>+4 ~ +6</th>
+                                            <th>+7 ~ +9</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center">
+                                        <tr>
+                                            <td class="text-left">頭、鞋</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">衣</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>2</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">武器</td>
+                                            <td>1</td>
+                                            <td>2</td>
+                                            <td>3</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">眼、嘴、馬</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-12 d-md-none"><hr /></div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 mb-2 bg-info bg-gradient text-white text-center">轉職後</div>
+                                <table class="table table-sm">
+                                    <thead class="text-center">
+                                        <tr class="table-info">
+                                            <th class="text-left">裝備部位</th>
+                                            <th>+1 ~ +3</th>
+                                            <th>+4 ~ +6</th>
+                                            <th>+7 ~ +9</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-center">
+                                        <tr>
+                                            <td class="text-left">頭、鞋</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>2</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">衣</td>
+                                            <td>2</td>
+                                            <td>2</td>
+                                            <td>3</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">武器</td>
+                                            <td>2</td>
+                                            <td>3</td>
+                                            <td>4</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-left">眼、嘴、馬</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                            <td>1</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
