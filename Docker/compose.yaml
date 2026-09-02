@@ -1,0 +1,14 @@
+services:
+  mystina-docker:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    image: mystina-docker
+    container_name: mystina-docker
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__MessageBoardConnection: "Data Source=/data/message-board.db;"
+    volumes:
+      - ../appsettings.json:/app/appsettings.json:ro
+      - /path/to/your/database:/data

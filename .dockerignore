@@ -1,0 +1,43 @@
+# Version control and IDE metadata
+.agents/
+.codex/
+.git/
+.github/
+.vs/
+.vscode/
+*.sln
+*.user
+
+# Build artifacts
+**/bin/
+**/obj/
+**/[Dd]ebug/
+**/[Rr]elease/
+**/publish/
+*.binlog
+
+# Local configuration and secrets
+.env
+.env.*
+appsettings.json
+appsettings.*.json
+!appsettings.Example.json
+secrets/
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Runtime data and logs
+files/database/message-board.db*
+logs/
+wwwroot/logs/
+
+# Development and documentation files
+.config/
+.editorconfig
+.gitattributes
+.gitignore
+Docker/compose.yaml
+README*
+LICENSE.txt

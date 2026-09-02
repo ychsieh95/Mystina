@@ -7,11 +7,11 @@ Mystina 是為遊戲 **天外Online（Mystina Online）** 打造的同人攻略�
 
 ## 功能
 
-- **角色** — 角色詳情、技能卡、被動技能卡、隱藏技能、裝備卡、料理，以及角色計算機
+- **角色** — 角色詳情、技能卡、被動技能卡、隱藏技能、裝備卡、符石、料理，以及角色計算機
 - **裝備** — 裝備列表、特殊寶石，以及文字碎片
 - **任務** — 任務列表、亞特蘭提斯、轉職，轉生，以及星任務
 - **地圖** — 地圖列表，以及亞特蘭提斯地圖
-- **資源** — 各類攻略與共用資源
+- **資源** — 藥水資料、角色與裝備圖片，以及 Windows 10 延遲修正教學
 - **留言板** — 社群留言功能，具備 hCaptcha 驗證與 Telegram 通知
 
 ## 技術棧
@@ -29,10 +29,14 @@ Mystina 是為遊戲 **天外Online（Mystina Online）** 打造的同人攻略�
 
 ### 設定
 
-複製 `Mystina/appsettings.Example.json` 為 `Mystina/appsettings.Development.json`（或 `appsettings.json`），並填入自己的設定值：
+複製 `appsettings.Example.json` 為 `appsettings.json`，並填入自己的設定值：
 
 ```json
 {
+  "ConnectionStrings": {
+    "MystinaConnection": "Data Source=./files/database/mystina.db;",
+    "MessageBoardConnection": "Data Source=./files/database/message-board.db;"
+  },
   "hCaptcha": {
     "SiteKey": "your-hcaptcha-site-key",
     "Secret": "your-hcaptcha-secret"
@@ -44,37 +48,41 @@ Mystina 是為遊戲 **天外Online（Mystina Online）** 打造的同人攻略�
 }
 ```
 
+兩組連線字串各有用途：
+
+- `MystinaConnection` — 隨原始碼提供的唯讀內容資料庫，位於 `files/database/mystina.db`。
+- `MessageBoardConnection` — 可寫入的留言板資料庫。本機開發時請指向本地檔案，避免寫入正式留言板。
+
+`appsettings.json` 已被 gitignore，因此本機設定不會被提交。所有設定也可以用環境變數覆寫，階層以 `__` 分隔——例如 `ConnectionStrings__MessageBoardConnection`，下方的 Docker 設定即以此方式將留言板指向掛載的資料庫。
+
 ### 本機執行
 
 ```bash
-cd Mystina
 dotnet restore
 dotnet run
 ```
 
+接著即可於 <http://localhost:5000> 瀏覽網站。
+
+Mystina 啟動時若找不到設定的留言板資料庫，會自動建立父目錄、SQLite 檔案與 `Messages` 資料表。唯讀內容資料庫 `files/database/mystina.db` 則仍隨原始碼提供。
+
 ### 使用 Docker 執行
 
-`docker-compose.yml` 已加入 `.gitignore`，因為其中包含主機專屬的磁碟區路徑，請自行在專案根目錄建立：
+建立執行階段設定：
 
-```yaml
-version: '3'
-services:
-  mystina-docker:
-    image: mystina-docker
-    container_name: mystina-docker
-    ports:
-      - 8300:8080
-    volumes:
-      - /path/to/your/message-board.db:/app/files/database/message-board.db
+```bash
+cp appsettings.Example.json appsettings.json
 ```
+
+請編輯 `appsettings.json`，並依執行環境檢查 `Docker/compose.yaml` 中的主機資料庫路徑。`appsettings.json` 已加入 `.gitignore`，因此本機設定與密鑰不會被提交；`.dockerignore` 也會避免將它包進映像檔。Compose 會將 `appsettings.json` 以唯讀方式掛載至 `/app/appsettings.json`，並將可寫入的主機資料庫目錄掛載至 `/data`；連線字串環境變數會讓留言板使用 `/data/message-board.db`。
 
 接著建置並執行：
 
 ```bash
-docker compose up -d --build
+docker compose -f Docker/compose.yaml up -d --build
 ```
 
-此設定會將容器的 `8080` 埠對應至主機的 `8300` 埠，並掛載持久化資料庫磁碟區供留言板使用。
+此設定會將容器的 `8080` 埠發佈至主機的 `8080` 埠；若需使用其他主機埠，請修改 `Docker/compose.yaml` 中的 `ports` 對應。容器會以 .NET 映像檔提供的非 root `$APP_UID` 執行，請確認該使用者對主機資料庫目錄具有寫入權限。
 
 ## 授權
 

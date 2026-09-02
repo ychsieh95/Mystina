@@ -7,11 +7,11 @@ Mystina is a fan-made companion website and database for the game **天外Online
 
 ## Features
 
-- **Heroes** — details, skill cards, passive skill cards, hidden skills, equipment cards, cuisines, and a hero calculator
+- **Heroes** — details, skill cards, passive skill cards, hidden skills, equipment cards, runes, cuisines, and a hero calculator
 - **Equipments** — equipment index, special stones, and text fragments
 - **Quests** — quest index, Atlantis, professions, rebirth, and star missions
 - **Maps** — map index and Atlantis map
-- **Resources** — guides and shared resources
+- **Resources** — potion tables, role and equipment images, and a Windows 10 lag fix guide
 - **Message Board** — community messages with hCaptcha protection and Telegram notifications
 
 ## Tech Stack
@@ -29,10 +29,14 @@ Mystina is a fan-made companion website and database for the game **天外Online
 
 ### Configuration
 
-Copy `Mystina/appsettings.Example.json` to `Mystina/appsettings.Development.json` (or `appsettings.json`) and fill in your own values:
+Copy `appsettings.Example.json` to `appsettings.json` and fill in your own values:
 
 ```json
 {
+  "ConnectionStrings": {
+    "MystinaConnection": "Data Source=./files/database/mystina.db;",
+    "MessageBoardConnection": "Data Source=./files/database/message-board.db;"
+  },
   "hCaptcha": {
     "SiteKey": "your-hcaptcha-site-key",
     "Secret": "your-hcaptcha-secret"
@@ -44,37 +48,41 @@ Copy `Mystina/appsettings.Example.json` to `Mystina/appsettings.Development.json
 }
 ```
 
+The two connection strings serve different purposes:
+
+- `MystinaConnection` — the read-only content database shipped with the repository at `files/database/mystina.db`.
+- `MessageBoardConnection` — the writable message-board database. Point it at a local file while developing so you never write to the production message board.
+
+`appsettings.json` is gitignored, so your local values stay on your machine. Any setting can also be overridden with an environment variable using the `__` separator — for example `ConnectionStrings__MessageBoardConnection`, which is how the Docker setup below points the message board at its mounted database.
+
 ### Run locally
 
 ```bash
-cd Mystina
 dotnet restore
 dotnet run
 ```
 
+The site is then served at <http://localhost:5000>.
+
+On startup, Mystina creates the parent directory, SQLite file, and `Messages` table when the configured message-board database does not exist. The read-only content database at `files/database/mystina.db` remains part of the repository.
+
 ### Run with Docker
 
-`docker-compose.yml` is gitignored since it contains host-specific volume paths, so create your own in the project root:
+Create the runtime configuration:
 
-```yaml
-version: '3'
-services:
-  mystina-docker:
-    image: mystina-docker
-    container_name: mystina-docker
-    ports:
-      - 8300:8080
-    volumes:
-      - /path/to/your/message-board.db:/app/files/database/message-board.db
+```bash
+cp appsettings.Example.json appsettings.json
 ```
+
+Edit `appsettings.json` and review the host database path in `Docker/compose.yaml` for your environment. `appsettings.json` is gitignored so local settings and secrets are not committed, and `.dockerignore` keeps it out of the image. Compose mounts `appsettings.json` read-only at `/app/appsettings.json` and a writable host database directory at `/data`. The connection-string environment variable points the message board to `/data/message-board.db`.
 
 Then build and run:
 
 ```bash
-docker compose up -d --build
+docker compose -f Docker/compose.yaml up -d --build
 ```
 
-This maps the container's port `8080` to host port `8300`, and mounts a persistent database volume for the message board.
+This publishes the container's port `8080` on host port `8080`; change the `ports` mapping in `Docker/compose.yaml` to use a different host port. The container runs as the .NET image's non-root `$APP_UID`; ensure that user can write to the host database directory.
 
 ## License
 

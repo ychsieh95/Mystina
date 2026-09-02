@@ -1,73 +1,47 @@
-## .NET / Visual Studio ignores
-## Trimmed from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
-## to keep only what applies to this project (ASP.NET Core web app, Docker deploy).
+# Local configuration and secrets
+appsettings.json
+appsettings.*.json
+!appsettings.Example.json
+.env
+.env.*
+!.env.example
+secrets.json
+secrets/
+*.pfx
+*.p12
+*.pem
+*.key
+*.publishsettings
 
-# User-specific files
+# User- and IDE-specific files
+.vs/
+.vscode/
 *.rsuser
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
-appsettings.json
-appsettings.Development.json
+*.pubxml
+*.publish.xml
+*.publishproj
 
-# Build results
+# Build and package output
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/
 [Rr]eleases/
-x64/
-x86/
-bld/
 [Bb]in/
 [Oo]bj/
 [Oo]ut/
 [Ll]og/
 [Ll]ogs/
-
-# Visual Studio cache/options directory
-.vs/
-
-# Files built by Visual Studio
-*.ilk
-*.meta
-*.obj
-*.iobj
-*.pch
-*.pdb
-*.ipdb
-*.pgc
-*.pgd
-*.rsp
-*.sbr
-*.tlb
-*.tli
-*.tlh
-*.tmp
-*.tmp_proj
-*_wpftmp.csproj
-*.log
-*.vspscc
-*.vssscc
-*.pidb
-*.svclog
-*.scc
-
-# Visual Studio profiler / trace
-*.psess
-*.vsp
-*.vspx
-*.sap
-*.e2e
-
-# Publish output
 publish/
-*.[Pp]ublish.xml
-*.pubxml
-*.publishproj
 PublishScripts/
-
-# NuGet Packages
+artifacts/
+x64/
+x86/
+bld/
+*.binlog
 *.nupkg
 *.snupkg
 **/[Pp]ackages/*
@@ -75,38 +49,53 @@ PublishScripts/
 *.nuget.props
 *.nuget.targets
 
-# Visual Studio cache files (per-directory .cache files, not directories ending in .cache)
-*.[Cc]ache
-!?*.[Cc]ache/
-
-# MSBuild Binary and Structured Log
-*.binlog
-
-# Misc temp / cert / settings files
+# Compiler, test, profiler, and cache files
+*.cache
+*.ilk
+*.iobj
+*.ipdb
+*.meta
+*.obj
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.pidb
+*.psess
+*.rsp
+*.sap
+*.sbr
+*.scc
+*.svclog
+*.tlb
+*.tlh
+*.tmp
+*.tmp_proj
+*.vsp
+*.vspx
+*_wpftmp.csproj
+TestResults/
 ClientBin/
-~$*
-*~
-*.pfx
-*.publishsettings
-
-# Local History for Visual Studio (VS Code)
 .localhistory/
 
-# Python (used by local card/data tooling scripts under Mystina/files)
+# Runtime data
+files/database/message-board.db
+files/database/message-board.db-*
+files/database/message-board.bkp.db
+*.bkp.db
+*.db-shm
+*.db-wal
+*.db-journal
+wwwroot/logs/
+
+# Local tooling
+.agents/
+.codex/
 __pycache__/
 *.pyc
 
-# OS cruft
+# Operating-system files
 .DS_Store
 Thumbs.db
-
-# Project-specific: local deploy config (contains host-specific volume paths)
-docker-compose.yml
-
-# Project-specific: local/dev database copies
-# message-board.db and its backups contain real visitor IP addresses and
-# message content; production uses an externally mounted volume (see
-# docker-compose.yml), so these local files must never be committed.
-Mystina/files/database/message-board.db
-Mystina/files/database/message-board.bkp.db
-*.bkp.db
+~$*
+*~

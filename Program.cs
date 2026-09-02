@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Mystina.Extensions;
 using Mystina.HtmlGenerator;
 using Mystina.Models;
+using Mystina.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -34,6 +35,8 @@ builder.Services.AddRazorPages()
 
 var app = builder.Build();
 
+DatabaseInitializer.Initialize(builder.Configuration);
+
 app.UseExceptionHandler(new ExceptionHandlerOptions()
 {
     ExceptionHandler = async context =>
@@ -52,12 +55,6 @@ app.UseExceptionHandler(new ExceptionHandlerOptions()
         })
 });
 
-
-// Select DbConnectionStrings to use
-if (app.Environment.IsDevelopment())
-{
-    builder.Configuration["ConnectionStrings:MessageBoardConnection"] = builder.Configuration["ConnectionStrings:MessageBoardLocalConnection"];
-}
 
 // Enable `Reverse Proxy` mode when running on Linux
 if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
